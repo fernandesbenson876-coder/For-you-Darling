@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dilruba Dilnasheen — Every Lyric Reminds Me of You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #12070d;
+      --bg-wine: #240c18;
+      --rose: #ff5c8a;
+      --rose-soft: #ff9ebb;
+      --gold: #f5c97b;
+      --cream: #fff5f8;
+      --muted: rgba(255, 240, 246, 0.68);
+      --glass: rgba(34, 13, 24, 0.72);
+      --border: rgba(255, 165, 195, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 20% 15%, #3a1125 0%, var(--bg-wine) 45%, var(--bg-deep) 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Floating Hearts & Glow */
+    #hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      color: var(--rose);
+      opacity: 0;
+      animation: floatUp linear forwards;
+      filter: drop-shadow(0 0 8px rgba(255, 92, 138, 0.45));
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.7) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.6; }
+      100% { transform: translateY(-112vh) scale(1.25) rotate(25deg); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 92, 138, 0.14);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--rose-soft);
+      letter-spacing: 0.3px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 92, 138, 0.22);
+      border-color: var(--rose);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Header */
+    .hero {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 38px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 600;
+      line-height: 1.12;
+      background: linear-gradient(135deg, #fff5f8 15%, #ffc2d4 55%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.15rem, 2.3vw, 1.42rem);
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Main Stage Grid */
+    .stage {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 880px) {
+      .stage { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Vinyl Turntable Section */
+    .turntable-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .vinyl-stage {
+      position: relative;
+      width: min(320px, 76vw);
+      height: min(320px, 76vw);
+      margin: 10px auto 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vinyl-glow {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 92, 138, 0.32), transparent 70%);
+      filter: blur(16px);
+      animation: pulseGlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(0.96); opacity: 0.65; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+
+    .vinyl-disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          #161215 0px,
+          #161215 3px,
+          #241c21 4px,
+          #141013 6px
+        );
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.75),
+        inset 0 0 0 3px rgba(245, 201, 123, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: spinRecord 16s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-disc.playing {
+      animation-play-state: running;
+    }
+
+    @keyframes spinRecord {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Subtle vinyl light sheen */
+    .vinyl-disc::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 35deg,
+        transparent 0deg,
+        rgba(255, 255, 255, 0.08) 35deg,
+        transparent 75deg,
+        transparent 180deg,
+        rgba(255, 194, 212, 0.09) 215deg,
+        transparent 255deg
+      );
+      pointer-events: none;
+    }
+
+    .photo-label {
+      width: 60%;
+      height: 60%;
+      border-radius: 50%;
+      border: 4px solid var(--gold);
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.8);
+      background: #2b121e;
+    }
+
+    .photo-label img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.8s ease;
+    }
+
+    .spindle {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--gold));
+      border: 2px solid #2b121e;
+      z-index: 4;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    }
+
+    /* Tonearm */
+    .tonearm {
+      position: absolute;
+      top: -6px;
+      right: -12px;
+      width: 110px;
+      height: 140px;
+      pointer-events: none;
+      transform-origin: 86px 22px;
+      transform: rotate(-26deg);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 5;
+    }
+
+    .tonearm.playing {
+      transform: rotate(2deg);
+    }
+
+    .photo-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.18rem;
+      color: var(--rose-soft);
+      margin-bottom: 14px;
+      min-height: 28px;
+    }
+
+    .photo-dots {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .photo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .photo-dot.active {
+      background: var(--rose);
+      width: 22px;
+      border-radius: 999px;
+    }
+
+    /* Player Controls */
+    .track-meta {
+      margin-bottom: 14px;
+    }
+
+    .track-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .track-artist {
+      font-size: 0.85rem;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rose), var(--gold));
+      border-radius: 999px;
+      transition: width 0.2s linear;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .btn-play {
+      background: linear-gradient(135deg, var(--rose), #d9386a);
+      color: #fff;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(255, 92, 138, 0.42);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-play:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 30px rgba(255, 92, 138, 0.58);
+    }
+
+    /* Lyrics Panel */
+    .lyrics-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 470px;
+    }
+
+    .lyrics-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .lyrics-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+    }
+
+    .lyrics-scroll {
+      flex: 1;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 8px;
+      scroll-behavior: smooth;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lyrics-scroll::-webkit-scrollbar { width: 5px; }
+    .lyrics-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 92, 138, 0.35);
+      border-radius: 999px;
+    }
+
+    .lyric-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      line-height: 1.45;
+      color: rgba(255, 245, 248, 0.44);
+      transition: all 0.35s ease;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 10px;
+    }
+
+    .lyric-line:hover {
+      color: rgba(255, 245, 248, 0.8);
+    }
+
+    .lyric-line.active {
+      color: #fff;
+      font-size: 1.42rem;
+      font-weight: 600;
+      background: rgba(255, 92, 138, 0.14);
+      border-left: 3px solid var(--rose);
+      padding-left: 14px;
+      text-shadow: 0 0 18px rgba(255, 92, 138, 0.5);
+    }
+
+    /* Love Notes Envelopes */
+    .notes-section {
+      margin-top: 44px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--cream);
+    }
+
+    .section-heading p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .envelope-card {
+      background: linear-gradient(155deg, rgba(48, 18, 34, 0.85), rgba(24, 9, 17, 0.9));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--rose);
+      box-shadow: 0 16px 36px rgba(255, 92, 138, 0.22);
+    }
+
+    .env-icon {
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .envelope-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.38rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .envelope-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 3, 6, 0.82);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #1e0b15;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 30px;
+      position: relative;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.75);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: rgba(255,255,255,0.08);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .letter-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.32rem;
+      line-height: 1.7;
+      color: var(--cream);
+      white-space: pre-line;
+      margin-top: 14px;
+    }
+
+    /* Form Controls inside Customizer */
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--rose-soft);
+      margin-bottom: 6px;
+    }
+    .field input, .field textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .field textarea { min-height: 85px; resize: vertical; }
+
+    /* Hidden YouTube Audio Container */
+    #yt-hidden-player {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0.001;
+      pointer-events: none;
+      bottom: 0;
+      left: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="hearts-layer"></div>
+  <div id="yt-hidden-player"></div>
+
+  <div class="container">
+    <div class="topbar">
+      <div class="pill-tag">♥ Made just for you</div>
+      <div class="top-actions">
+        <button class="btn-ghost" onclick="burstHearts(24)">Shower Hearts ♥</button>
+        <button class="btn-ghost" onclick="openCustomizer()">Personalize & Export HTML</button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <h1 id="display-title">Every Lyric Reminds Me of You</h1>
+      <p id="display-subtitle">
+        “You might not have even heard this song yet… it wasn’t ‘our song’ before.
+        It just happened to play, and every single word sounded like you.”
+      </p>
+    </header>
+
+    <main class="stage">
+      <!-- Left: Spinning Photo Record -->
+      <section class="card turntable-wrap">
+        <div class="vinyl-stage">
+          <div class="vinyl-glow"></div>
+
+          <!-- Tonearm SVG -->
+          <svg class="tonearm" id="tonearm" viewBox="0 0 110 140" fill="none">
+            <circle cx="86" cy="22" r="14" fill="#2d1924" stroke="#f5c97b" stroke-width="2.5"/>
+            <path d="M86 22 L42 98 L28 116" stroke="#f5c97b" stroke-width="4" stroke-linecap="round"/>
+            <rect x="20" y="110" width="14" height="20" rx="3" transform="rotate(35 20 110)" fill="#ff5c8a"/>
+          </svg>
+
+          <div class="vinyl-disc" id="vinyl-disc">
+            <div class="photo-label">
+              <img id="vinyl-photo" src="" alt="Us" />
+            </div>
+            <div class="spindle"></div>
+          </div>
+        </div>
+
+        <div class="photo-caption" id="photo-caption"></div>
+        <div class="photo-dots" id="photo-dots"></div>
+
+        <div class="track-meta">
+          <div class="track-title" id="track-title">Dilruba Dilnasheen</div>
+          <div class="track-artist" id="track-artist">Rito Riba • Playing just for you</div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progress-bar" onclick="seekAudio(event)">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="time-row">
+            <span id="time-current">0:00</span>
+            <span id="time-total">3:33</span>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <button class="btn-ghost" onclick="prevPhoto()">◀ Photo</button>
+          <button class="btn-play" id="play-btn" onclick="togglePlay()">▶ Play Song</button>
+          <button class="btn-ghost" onclick="nextPhoto()">Photo ▶</button>
+        </div>
+      </section>
+
+      <!-- Right: Synchronized Lyrics -->
+      <section class="card lyrics-card">
+        <div class="lyrics-header">
+          <h2>Lyrics That Sound Like You</h2>
+          <span style="font-size:0.8rem; color:var(--muted);">Tap any line to jump</span>
+        </div>
+        <div class="lyrics-scroll" id="lyrics-container"></div>
+      </section>
+    </main>
+
+    <!-- Personalized Love Notes -->
+    <section class="notes-section">
+      <div class="section-heading">
+        <h2>Little Notes Left For You</h2>
+        <p>Tap an envelope to open what I wrote for you</p>
+      </div>
+      <div class="notes-grid" id="notes-grid"></div>
+    </section>
+  </div>
+
+  <!-- Letter Reader Modal -->
+  <div class="modal-backdrop" id="letter-modal" onclick="closeModal('letter-modal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('letter-modal')">✕</button>
+      <div style="color:var(--rose); font-size:0.85rem; letter-spacing:1px; text-transform:uppercase;">For You</div>
+      <h2 id="modal-letter-title" style="font-family:'Cormorant Garamond',serif; font-size:1.9rem; color:var(--gold); margin-top:4px;"></h2>
+      <div class="letter-body" id="modal-letter-body"></div>
+    </div>
+  </div>
+
+  <!-- Customizer & Standalone Exporter Modal -->
+  <div class="modal-backdrop" id="customizer-modal" onclick="closeModal('customizer-modal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('customizer-modal')">✕</button>
+      <h2 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; color:var(--gold); margin-bottom:6px;">
+        Personalize & Export
+      </h2>
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:18px;">
+        Add your photos & personal notes, then export a ready-to-upload <code>index.html</code> file for GitHub Pages.
+      </p>
+
+      <div class="field">
+        <label>Main Heading</label>
+        <input type="text" id="inp-title" />
+      </div>
+
+      <div class="field">
+        <label>Subtitle / Story Note</label>
+        <textarea id="inp-subtitle"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Upload Photos of Her / Both of You (select multiple)</label>
+        <input type="file" id="inp-photos" accept="image/*" multiple onchange="handlePhotoUpload(event)" />
+      </div>
+
+      <div class="field">
+        <label>Note 1 Title & Message</label>
+        <input type="text" id="inp-note1-title" style="margin-bottom:6px;" />
+        <textarea id="inp-note1-body"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Note 2 Title & Message</label>
+        <input type="text" id="inp-note2-title" style="margin-bottom:6px;" />
+        <textarea id="inp-note2-body"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Note 3 Title & Message</label>
+        <input type="text" id="inp-note3-title" style="margin-bottom:6px;" />
+        <textarea id="inp-note3-body"></textarea>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;">
+        <button class="btn-play" onclick="applyEdits()">Save Changes</button>
+        <button class="btn-ghost" onclick="exportStandaloneHTML()">Download index.html for GitHub</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       EMBEDDED CONFIGURATION (Automatically saved when exported)
+       ============================================================ */
+    let CONFIG = {
+      youtubeVideoId: "qbyKc4JBMdE",
+      title: "Every Lyric Reminds Me of You",
+      subtitle: "“You might not have even heard this song yet… it wasn’t ‘our song’ before. It just happened to play, and every single word sounded like you.”",
+      photos: [
+        {
+          src: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><radialGradient id="g" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="#ff8fab"/><stop offset="100%" stop-color="#2b0d1b"/></radialGradient></defs><rect width="400" height="400" fill="url(#g)"/><text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" font-size="92" fill="#fff5f8">♥</text><text x="50%" y="66%" dominant-baseline="middle" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="22" fill="#f5c97b">Add Your Photos Here</text></svg>`),
+          caption: "Tap 'Personalize & Export HTML' above to add our photos ♥"
+        }
+      ],
+      lyrics: [
+        { time: 0, text: "♪ Intro — Close your eyes and listen… ♪" },
+        { time: 24, text: "Qaabil-e-taareef tu, apsara’on jaisi huu-ba-huu" },
+        { time: 30, text: "Dikhe nigaahon ko tu ku-ba-ku, tera asar hardam mere ru-ba-ru" },
+        { time: 37, text: "Mehbooba main deevaana, I just wanna tell you jaana" },
+        { time: 43, text: "Teri ada’on ke qatre shabnami…" },
+        { time: 48, text: "Dilruba dil-nasheen, ba-khuda tu haseen" },
+        { time: 53, text: "Tere jaisi hoor na koi…" },
+        { time: 57, text: "Tum mile gul khile, gul khile jo tum mile" },
+        { time: 63, text: "Gulzar zindagi yeh ho gayi…" },
+        { time: 70, text: "Dilruba dil-nasheen, dilruba dil-nasheen ♥" },
+        { time: 81, text: "Main bhoolne laga hoon kaam-kaaj sab kyun" },
+        { time: 87, text: "Kyunki tuney hai zehan ko qaid kar liya" },
+        { time: 92, text: "Khalbali machi hai, akl na bachi hai" },
+        { time: 98, text: "Dakhl tuney zindagi mein iss qadar diya" },
+        { time: 103, text: "Bana main Majnu mastaana, aashiq puraana" },
+        { time: 109, text: "Sun le dil-phenk hoon nahin…" },
+        { time: 114, text: "Mehbooba main deevaana, I just wanna tell you jaana" },
+        { time: 119, text: "Teri ada’on ke qatre shabnami…" },
+        { time: 124, text: "Dilruba dil-nasheen, ba-khuda tu haseen" },
+        { time: 129, text: "Tere jaisi hoor na koi…" },
+        { time: 134, text: "Tum mile gul khile, gul khile jo tum mile" },
+        { time: 140, text: "Gulzar zindagi yeh ho gayi ♥" },
+        { time: 152, text: "Kya cheez hai, kya cheez hai, tu kya cheez hai…" },
+        { time: 159, text: "O meri dilruba…" },
+        { time: 165, text: "Yeh tera noor hai, ya suroor hai" },
+        { time: 171, text: "Fitoor tera chadh chuka hai, meri dilruba ♥" }
+      ],
+      notes: [
+        {
+          icon: "💌",
+          title: "Why This Song?",
+          preview: "You probably haven't even heard this track yet…",
+          body: "Honestly, this wasn’t 'our song' before—I don’t even know if you’ve heard it yet.\n\nBut the first time it played, every single line made me pause and picture you. Some songs don't become special because of memories we already made; they become special because they feel like you from the very first listen."
+        },
+        {
+          icon: "✨",
+          title: "What I Adore About You",
+          preview: "The little things you don't even notice you do…",
+          body: "It’s the effortless way you brighten my mood without even trying, the warmth in your voice, and the peace I feel whenever I'm talking to you.\n\n'Tum mile gul khile, gulzar zindagi yeh ho gayi'—that line sums it up better than I ever could."
+        },
+        {
+          icon: "🌹",
+          title: "A Little Promise",
+          preview: "For all the days ahead of us…",
+          body: "Whether we're celebrating big milestones or just sharing quiet, ordinary moments, I’m always cheering for you and grateful to have you in my life.\n\nWhenever you miss me, open this page and hit play."
+        }
+      ]
+    };
+
+    /* ============================================================
+       YOUTUBE AUDIO ENGINE & STATE
+       ============================================================ */
+    let ytPlayer = null;
+    let ytReady = false;
+    let isPlaying = false;
+    let currentPhotoIdx = 0;
+    let activeLyricIdx = -1;
+    let photoCycleTimer = null;
+
+    // Load YouTube IFrame API
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player('yt-hidden-player', {
+        height: '1',
+        width: '1',
+        videoId: CONFIG.youtubeVideoId,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          rel: 0,
+          playsinline: 1
+        },
+        events: {
+          onReady: () => {
+            ytReady = true;
+            const dur = ytPlayer.getDuration();
+            if (dur) document.getElementById('time-total').textContent = formatTime(dur);
+          },
+          onStateChange: (e) => {
+            if (e.data === YT.PlayerState.PLAYING) {
+              setPlayingUI(true);
+            } else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) {
+              setPlayingUI(false);
+            }
+          }
+        }
+      });
+    }
+
+    function togglePlay() {
+      if (!ytReady || !ytPlayer) return;
+      if (isPlaying) {
+        ytPlayer.pauseVideo();
+      } else {
+        ytPlayer.playVideo();
+        burstHearts(12);
+      }
+    }
+
+    function setPlayingUI(playing) {
+      isPlaying = playing;
+      const disc = document.getElementById('vinyl-disc');
+      const arm = document.getElementById('tonearm');
+      const btn = document.getElementById('play-btn');
+      if (playing) {
+        disc.classList.add('playing');
+        arm.classList.add('playing');
+        btn.textContent = '❚❚ Pause Song';
+        startPhotoCycle();
+      } else {
+        disc.classList.remove('playing');
+        arm.classList.remove('playing');
+        btn.textContent = '▶ Play Song';
+        stopPhotoCycle();
+      }
+    }
+
+    function seekAudio(e) {
+      if (!ytReady || !ytPlayer) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const dur = ytPlayer.getDuration() || 213;
+      ytPlayer.seekTo(ratio * dur, true);
+    }
+
+    function seekToSeconds(sec) {
+      if (!ytReady || !ytPlayer) return;
+      ytPlayer.seekTo(sec, true);
+      if (!isPlaying) ytPlayer.playVideo();
+    }
+
+    function formatTime(sec) {
+      sec = Math.floor(sec || 0);
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    // Sync loop for progress bar & lyrics
+    setInterval(() => {
+      if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
+      const cur = ytPlayer.getCurrentTime() || 0;
+      const dur = ytPlayer.getDuration() || 213;
+      document.getElementById('time-current').textContent = formatTime(cur);
+      document.getElementById('time-total').textContent = formatTime(dur);
+      document.getElementById('progress-fill').style.width = `${(cur / dur) * 100}%`;
+
+      // Find active lyric
+      let idx = 0;
+      for (let i = 0; i < CONFIG.lyrics.length; i++) {
+        if (cur >= CONFIG.lyrics[i].time) idx = i;
+      }
+      if (idx !== activeLyricIdx) {
+        activeLyricIdx = idx;
+        const lines = document.querySelectorAll('.lyric-line');
+        lines.forEach((el, i) => el.classList.toggle('active', i === idx));
+        if (lines[idx]) {
+          lines[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    }, 300);
+
+    /* ============================================================
+       PHOTOS, LYRICS & NOTES RENDERING
+       ============================================================ */
+    function renderAll() {
+      document.getElementById('display-title').textContent = CONFIG.title;
+      document.getElementById('display-subtitle').textContent = CONFIG.subtitle;
+
+      renderPhoto();
+      renderLyrics();
+      renderNotes();
+    }
+
+    function renderPhoto() {
+      const photos = CONFIG.photos;
+      if (!photos.length) return;
+      currentPhotoIdx = currentPhotoIdx % photos.length;
+      const item = photos[currentPhotoIdx];
+      const img = document.getElementById('vinyl-photo');
+      img.style.opacity = 0;
+      setTimeout(() => {
+        img.src = item.src;
+        img.style.opacity = 1;
+      }, 180);
+      document.getElementById('photo-caption').textContent = item.caption || '';
+
+      const dots = document.getElementById('photo-dots');
+      dots.innerHTML = photos.map((_, i) =>
+        `<button class="photo-dot ${i === currentPhotoIdx ? 'active' : ''}" onclick="goPhoto(${i})"></button>`
+      ).join('');
+    }
+
+    function nextPhoto() {
+      currentPhotoIdx = (currentPhotoIdx + 1) % CONFIG.photos.length;
+      renderPhoto();
+    }
+
+    function prevPhoto() {
+      currentPhotoIdx = (currentPhotoIdx - 1 + CONFIG.photos.length) % CONFIG.photos.length;
+      renderPhoto();
+    }
+
+    function goPhoto(i) {
+      currentPhotoIdx = i;
+      renderPhoto();
+    }
+
+    function startPhotoCycle() {
+      stopPhotoCycle();
+      if (CONFIG.photos.length > 1) {
+        photoCycleTimer = setInterval(nextPhoto, 5500);
+      }
+    }
+
+    function stopPhotoCycle() {
+      if (photoCycleTimer) clearInterval(photoCycleTimer);
+    }
+
+    function renderLyrics() {
+      const container = document.getElementById('lyrics-container');
+      container.innerHTML = CONFIG.lyrics.map((line, i) =>
+        `<div class="lyric-line" onclick="seekToSeconds(${line.time})">${line.text}</div>`
+      ).join('');
+    }
+
+    function renderNotes() {
+      const grid = document.getElementById('notes-grid');
+      grid.innerHTML = CONFIG.notes.map((n, i) => `
+        <div class="envelope-card" onclick="openLetter(${i})">
+          <div class="env-icon">${n.icon || '💌'}</div>
+          <h3>${n.title}</h3>
+          <p>${n.preview}</p>
+        </div>
+      `).join('');
+    }
+
+    function openLetter(idx) {
+      const note = CONFIG.notes[idx];
+      document.getElementById('modal-letter-title').textContent = note.title;
+      document.getElementById('modal-letter-body').textContent = note.body;
+      document.getElementById('letter-modal').classList.add('open');
+      burstHearts(10);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    /* ============================================================
+       FLOATING HEARTS
+       ============================================================ */
+    function spawnHeart() {
+      const layer = document.getElementById('hearts-layer');
+      const h = document.createElement('div');
+      h.className = 'floating-heart';
+      const symbols = ['♥', '❤', '❥', '♡'];
+      h.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = (14 + Math.random() * 20) + 'px';
+      const duration = 6 + Math.random() * 6;
+      h.style.animationDuration = duration + 's';
+      layer.appendChild(h);
+      setTimeout(() => h.remove(), duration * 1000);
+    }
+
+    setInterval(spawnHeart, 900);
+
+    function burstHearts(count = 16) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(spawnHeart, i * 75);
+      }
+    }
+
+    /* ============================================================
+       CUSTOMIZER & STANDALONE GITHUB HTML EXPORTER
+       ============================================================ */
+    function openCustomizer() {
+      document.getElementById('inp-title').value = CONFIG.title;
+      document.getElementById('inp-subtitle').value = CONFIG.subtitle;
+      document.getElementById('inp-note1-title').value = CONFIG.notes[0].title;
+      document.getElementById('inp-note1-body').value = CONFIG.notes[0].body;
+      document.getElementById('inp-note2-title').value = CONFIG.notes[1].title;
+      document.getElementById('inp-note2-body').value = CONFIG.notes[1].body;
+      document.getElementById('inp-note3-title').value = CONFIG.notes[2].title;
+      document.getElementById('inp-note3-body').value = CONFIG.notes[2].body;
+      document.getElementById('customizer-modal').classList.add('open');
+    }
+
+    function handlePhotoUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      const loaded = [];
+      let done = 0;
+      files.forEach((file, index) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          loaded[index] = {
+            src: e.target.result,
+            caption: `Us ♥ (${index + 1} of ${files.length})`
+          };
+          done++;
+          if (done === files.length) {
+            CONFIG.photos = loaded;
+            currentPhotoIdx = 0;
+            renderPhoto();
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function applyEdits() {
+      CONFIG.title = document.getElementById('inp-title').value;
+      CONFIG.subtitle = document.getElementById('inp-subtitle').value;
+      CONFIG.notes[0].title = document.getElementById('inp-note1-title').value;
+      CONFIG.notes[0].body = document.getElementById('inp-note1-body').value;
+      CONFIG.notes[1].title = document.getElementById('inp-note2-title').value;
+      CONFIG.notes[1].body = document.getElementById('inp-note2-body').value;
+      CONFIG.notes[2].title = document.getElementById('inp-note3-title').value;
+      CONFIG.notes[2].body = document.getElementById('inp-note3-body').value;
+      renderAll();
+      closeModal('customizer-modal');
+      burstHearts(18);
+    }
+
+    function exportStandaloneHTML() {
+      applyEdits();
+      const fullDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const serialized = JSON.stringify(CONFIG);
+      const updatedDoc = fullDoc.replace(
+        /let CONFIG = \{[\s\S]*?\n    \};/,
+        `let CONFIG = ${serialized};`
+      );
+      const blob = new Blob([updatedDoc], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index.html';
+      a.click();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
