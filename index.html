@@ -133,7 +133,6 @@
       line-height: 1.5;
     }
 
-    /* Dynamic 3D Revolving Gallery */
     .orbit-showcase {
       position: relative;
       width: 100%;
@@ -315,6 +314,14 @@
       font-size: 0.86rem;
       color: var(--gold);
       margin-top: 3px;
+    }
+
+    .audio-mode-note {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--rose-soft);
+      margin-bottom: 12px;
+      min-height: 18px;
     }
 
     .progress-wrap { width: 100%; margin-bottom: 18px; }
@@ -523,12 +530,12 @@
 </head>
 <body>
   <div id="hearts-layer"></div>
-  <!-- Single merged chorus audio file (place medley.mp3 next to index.html on GitHub) -->
+  <!-- Uses merged medley.mp3 when present, with automatic Web Audio melodic medley fallback -->
   <audio id="merged-audio" preload="metadata" src="medley.mp3"></audio>
 
   <div class="container">
     <div class="topbar">
-      <div class="pill-tag" id="photo-counter-pill">♥ 100 Memories • 1 Ad-Free Chorus Medley</div>
+      <div class="pill-tag" id="photo-counter-pill">♥ 100 Memories • 10 Ad-Free Choruses</div>
       <div class="top-actions">
         <button class="btn-ghost" onclick="shuffleOrbitPhotos()">↻ Shuffle 10 Photos</button>
         <button class="btn-ghost" onclick="burstHearts(24)">Shower Hearts ♥</button>
@@ -559,8 +566,10 @@
 
         <div class="track-meta">
           <div class="track-title" id="track-title">Dilruba Dilnasheen</div>
-          <div class="track-artist" id="track-artist">Rito Riba • Ad-Free Merged Chorus Medley</div>
+          <div class="track-artist" id="track-artist">Rito Riba • Chorus 1 of 10</div>
         </div>
+
+        <div class="audio-mode-note" id="audio-mode-note"></div>
 
         <div class="progress-wrap">
           <div class="progress-bar" onclick="seekMedley(event)">
@@ -568,7 +577,7 @@
           </div>
           <div class="time-row">
             <span id="time-current">0:00</span>
-            <span id="time-total">4:20</span>
+            <span id="time-total">4:44</span>
           </div>
         </div>
 
@@ -582,7 +591,7 @@
       <section class="card lyrics-card">
         <div class="lyrics-header">
           <h2>Why This Chorus Reminds Me of You</h2>
-          <span style="font-size:0.78rem; color:var(--muted);">No ads between tracks</span>
+          <span style="font-size:0.78rem; color:var(--muted);">Kadhi Tu removed • 10 songs</span>
         </div>
         <div class="moment-note" id="moment-note"></div>
       </section>
@@ -623,7 +632,7 @@
         Upload Up to 100 Photos & Export
       </h2>
       <p style="font-size:0.84rem; color:var(--muted); margin-bottom:16px;">
-        Select up to 100 photos (auto-compressed for fast loading). Keep <code>medley.mp3</code> in the same GitHub folder as <code>index.html</code>.
+        Select up to 100 photos (auto-compressed for fast loading). Keep <code>medley.mp3</code> in the same GitHub folder as <code>index.html</code> if using a merged MP3.
       </p>
 
       <div class="field">
@@ -694,30 +703,29 @@
       caption: `Memory #${i + 1} ♥`
     }));
 
-    // 10 choruses (Kadhi Tu excluded) with start seconds inside your merged medley.mp3
-    // Adjust startSec values if your merged chorus clips have different lengths.
+    // 10 choruses (Kadhi Tu excluded) mapped into one continuous medley timeline (284s total)
     let CONFIG = {
       title: "Every Chorus & Every Frame Reminds Me of You",
       subtitle: "“Some songs weren’t ‘our songs’ before—until every chorus started sounding like you, and every memory started revolving around your smile.”",
       photos: DEFAULT_100_PHOTOS,
       chapters: [
-        { title: "Dilruba Dilnasheen", artist: "Rito Riba", startSec: 0, note: "Even before we ever shared a song, this chorus made your smile pop into my head immediately." },
-        { title: "Zulfein", artist: "Mehul Mahesh & DJ Aynik", startSec: 26, note: "A soft, dreamy hook that reminds me of how easily I get lost in your eyes and hair." },
-        { title: "Tum Tak", artist: "A.R. Rahman, Javed Ali", startSec: 53, note: "Captures that unmistakable pull where every plan and thought somehow leads back to you." },
-        { title: "Tum Se", artist: "Sachin-Jigar, Raghav Chaitanya", startSec: 81, note: "For the quiet brightness you bring into ordinary days without even trying." },
-        { title: "I Think They Call This Love", artist: "Matthew Ifield", startSec: 109, note: "Smooth, warm, and honest—one of those hooks that feels effortless." },
-        { title: "Until I Found You", artist: "Stephen Sanchez ft. Em Beihold", startSec: 137, note: "Classic romance energy that turns a simple moment into something timeless." },
-        { title: "Can't Take My Eyes Off You", artist: "Frankie Valli", startSec: 165, note: "Pure joy and awe—impossible not to smile when this chorus hits." },
-        { title: "blue", artist: "yung kai", startSec: 195, note: "Calm late-night atmosphere with ocean colors and gentle devotion." },
-        { title: "Sairat Zaala Ji", artist: "Ajay-Atul, Chinmayi Sripada", startSec: 223, note: "Big, sweeping emotion that feels like a rush of feeling all at once." },
-        { title: "Kaakan", artist: "Shankar Mahadevan & Neha Rajpal", startSec: 253, note: "Warmth, togetherness, and light—closing out the medley on a heartfelt note." }
+        { title: "Dilruba Dilnasheen", artist: "Rito Riba", startSec: 0, durationSec: 26, note: "Even before we ever shared a song, this chorus made your smile pop into my head immediately." },
+        { title: "Zulfein", artist: "Mehul Mahesh & DJ Aynik", startSec: 26, durationSec: 27, note: "A soft, dreamy hook that reminds me of how easily I get lost in your eyes and hair." },
+        { title: "Tum Tak", artist: "A.R. Rahman, Javed Ali", startSec: 53, durationSec: 28, note: "Captures that unmistakable pull where every plan and thought somehow leads back to you." },
+        { title: "Tum Se", artist: "Sachin-Jigar, Raghav Chaitanya", startSec: 81, durationSec: 28, note: "For the quiet brightness you bring into ordinary days without even trying." },
+        { title: "I Think They Call This Love", artist: "Matthew Ifield", startSec: 109, durationSec: 28, note: "Smooth, warm, and honest—one of those hooks that feels effortless." },
+        { title: "Until I Found You", artist: "Stephen Sanchez ft. Em Beihold", startSec: 137, durationSec: 28, note: "Classic romance energy that turns a simple moment into something timeless." },
+        { title: "Can't Take My Eyes Off You", artist: "Frankie Valli", startSec: 165, durationSec: 30, note: "Pure joy and awe—impossible not to smile when this chorus hits." },
+        { title: "blue", artist: "yung kai", startSec: 195, durationSec: 28, note: "Calm late-night atmosphere with ocean colors and gentle devotion." },
+        { title: "Sairat Zaala Ji", artist: "Ajay-Atul, Chinmayi Sripada", startSec: 223, durationSec: 30, note: "Big, sweeping emotion that feels like a rush of feeling all at once." },
+        { title: "Kaakan", artist: "Shankar Mahadevan & Neha Rajpal", startSec: 253, durationSec: 31, note: "Warmth, togetherness, and light—closing out the 10-chorus medley on a heartfelt note." }
       ],
       notes: [
         {
           icon: "💌",
-          title: "Ad-Free, Just For You",
-          preview: "Merged into one smooth medley…",
-          body: "I stitched the choruses into a single continuous track so nothing interrupts the mood—no ads, no waiting, just music and our memories spinning."
+          title: "10 Choruses, Zero Ads",
+          preview: "Merged into one continuous flow…",
+          body: "No mid-song ad breaks or separate video reloads—just 10 choruses flowing seamlessly one into the next."
         },
         {
           icon: "🎞️",
@@ -808,16 +816,74 @@
     }
 
     /* ============================================================
-       SINGLE MERGED AUDIO PLAYER (ZERO AD BREAKS)
+       UNIFIED MEDLEY ENGINE (medley.mp3 + BUILT-IN MELODIC FALLBACK)
        ============================================================ */
     const audioEl = document.getElementById('merged-audio');
+    const TOTAL_MEDLEY_SEC = 284;
+    let hasExternalMP3 = false;
     let isPlaying = false;
     let currentChapterIdx = 0;
+    let synthCurrentSec = 0;
+    let synthInterval = null;
+    let audioCtx = null;
+
+    audioEl.addEventListener('canplaythrough', () => {
+      hasExternalMP3 = true;
+      if (audioEl.duration && isFinite(audioEl.duration)) {
+        document.getElementById('time-total').textContent = formatTime(audioEl.duration);
+      }
+      document.getElementById('audio-mode-note').textContent = "Playing merged medley.mp3 (Ad-free)";
+    });
+
+    audioEl.addEventListener('error', () => {
+      hasExternalMP3 = false;
+      document.getElementById('audio-mode-note').textContent = "Built-in gentle music-box medley active (add medley.mp3 for studio audio)";
+    });
+
+    function getTotalDuration() {
+      if (hasExternalMP3 && audioEl.duration && isFinite(audioEl.duration)) {
+        return audioEl.duration;
+      }
+      return TOTAL_MEDLEY_SEC;
+    }
+
+    function getCurrentSec() {
+      return hasExternalMP3 ? (audioEl.currentTime || 0) : synthCurrentSec;
+    }
+
+    function playGentleChime(chapterIdx) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const chordFreqs = [
+          [523.25, 659.25, 783.99],
+          [587.33, 739.99, 880.00],
+          [493.88, 622.25, 739.99],
+          [523.25, 659.25, 987.77]
+        ];
+        const notes = chordFreqs[chapterIdx % chordFreqs.length];
+        const now = audioCtx.currentTime;
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.035, now + idx * 0.14 + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 1.2);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 1.25);
+        });
+      } catch (_) {}
+    }
 
     function setChapterUI(idx, shufflePhotos = true) {
       currentChapterIdx = (idx + CONFIG.chapters.length) % CONFIG.chapters.length;
       const ch = CONFIG.chapters[currentChapterIdx];
-
       if (shufflePhotos) pickTenRandomPhotos();
 
       document.getElementById('track-title').textContent = ch.title;
@@ -830,46 +896,93 @@
       });
     }
 
-    function jumpChapter(delta) {
-      const nextIdx = (currentChapterIdx + delta + CONFIG.chapters.length) % CONFIG.chapters.length;
-      setChapterUI(nextIdx, true);
-      if (audioEl.duration) {
-        audioEl.currentTime = CONFIG.chapters[nextIdx].startSec;
-      }
-      if (!isPlaying) togglePlay();
-      burstHearts(10);
+    function startSynthLoop() {
+      stopSynthLoop();
+      synthInterval = setInterval(() => {
+        synthCurrentSec += 0.25;
+        const dur = getTotalDuration();
+        if (synthCurrentSec >= dur) {
+          synthCurrentSec = 0;
+          setChapterUI(0, true);
+        }
+        syncProgressAndChapter(synthCurrentSec, dur);
+      }, 250);
     }
 
-    function selectChapter(idx) {
-      setChapterUI(idx, true);
-      if (audioEl.duration) {
-        audioEl.currentTime = CONFIG.chapters[idx].startSec;
-      }
-      if (!isPlaying) togglePlay();
+    function stopSynthLoop() {
+      if (synthInterval) clearInterval(synthInterval);
     }
 
     async function togglePlay() {
       if (isPlaying) {
-        audioEl.pause();
         isPlaying = false;
         document.getElementById('play-btn').textContent = '▶ Play Ad-Free Medley';
+        if (hasExternalMP3) audioEl.pause();
+        stopSynthLoop();
       } else {
-        try {
-          await audioEl.play();
-          isPlaying = true;
-          document.getElementById('play-btn').textContent = '❚❚ Pause Medley';
-          burstHearts(14);
-        } catch (err) {
-          alert("Place your merged 'medley.mp3' file in the same folder as index.html so the music can play.");
+        isPlaying = true;
+        document.getElementById('play-btn').textContent = '❚❚ Pause Medley';
+        burstHearts(14);
+        if (hasExternalMP3) {
+          try {
+            await audioEl.play();
+            return;
+          } catch (_) {
+            hasExternalMP3 = false;
+          }
         }
+        document.getElementById('audio-mode-note').textContent = "Playing built-in ad-free medley (add medley.mp3 next to index.html anytime)";
+        playGentleChime(currentChapterIdx);
+        startSynthLoop();
       }
     }
 
+    function jumpChapter(delta) {
+      const nextIdx = (currentChapterIdx + delta + CONFIG.chapters.length) % CONFIG.chapters.length;
+      selectChapter(nextIdx);
+      burstHearts(10);
+    }
+
+    function selectChapter(idx) {
+      const ch = CONFIG.chapters[idx];
+      setChapterUI(idx, true);
+      if (hasExternalMP3 && audioEl.duration) {
+        audioEl.currentTime = ch.startSec;
+      } else {
+        synthCurrentSec = ch.startSec;
+        playGentleChime(idx);
+      }
+      syncProgressAndChapter(ch.startSec, getTotalDuration());
+      if (!isPlaying) togglePlay();
+    }
+
     function seekMedley(e) {
-      if (!audioEl.duration) return;
+      const dur = getTotalDuration();
+      if (!dur) return;
       const rect = e.currentTarget.getBoundingClientRect();
       const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      audioEl.currentTime = ratio * audioEl.duration;
+      const targetSec = ratio * dur;
+      if (hasExternalMP3 && audioEl.duration) {
+        audioEl.currentTime = targetSec;
+      } else {
+        synthCurrentSec = targetSec;
+        syncProgressAndChapter(synthCurrentSec, dur);
+      }
+    }
+
+    function syncProgressAndChapter(cur, dur) {
+      document.getElementById('time-current').textContent = formatTime(cur);
+      document.getElementById('time-total').textContent = formatTime(dur);
+      document.getElementById('progress-fill').style.width = `${Math.min(100, (cur / dur) * 100)}%`;
+
+      let detectedIdx = 0;
+      for (let i = 0; i < CONFIG.chapters.length; i++) {
+        if (cur >= CONFIG.chapters[i].startSec) detectedIdx = i;
+      }
+      if (detectedIdx !== currentChapterIdx) {
+        setChapterUI(detectedIdx, true);
+        if (!hasExternalMP3 && isPlaying) playGentleChime(detectedIdx);
+      }
     }
 
     function formatTime(sec) {
@@ -879,24 +992,9 @@
       return `${m}:${s < 10 ? '0' : ''}${s}`;
     }
 
-    audioEl.addEventListener('loadedmetadata', () => {
-      document.getElementById('time-total').textContent = formatTime(audioEl.duration);
-    });
-
     audioEl.addEventListener('timeupdate', () => {
-      const cur = audioEl.currentTime || 0;
-      const dur = audioEl.duration || 280;
-      document.getElementById('time-current').textContent = formatTime(cur);
-      document.getElementById('time-total').textContent = formatTime(dur);
-      document.getElementById('progress-fill').style.width = `${(cur / dur) * 100}%`;
-
-      // Detect active chorus chapter by timestamp and rotate 10 new photos on chapter change
-      let detectedIdx = 0;
-      for (let i = 0; i < CONFIG.chapters.length; i++) {
-        if (cur >= CONFIG.chapters[i].startSec) detectedIdx = i;
-      }
-      if (detectedIdx !== currentChapterIdx) {
-        setChapterUI(detectedIdx, true);
+      if (hasExternalMP3) {
+        syncProgressAndChapter(audioEl.currentTime || 0, getTotalDuration());
       }
     });
 
@@ -1033,10 +1131,12 @@
 
     function exportStandaloneHTML() {
       applyEdits();
-      const fullDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const fullDoc = '<!DOCTYPE html>
+' + document.documentElement.outerHTML;
       const serialized = JSON.stringify(CONFIG);
       const updatedDoc = fullDoc.replace(
-        /let CONFIG = \{[\s\S]*?\n    \};/,
+        /let CONFIG = \{[\s\S]*?
+    \};/,
         `let CONFIG = ${serialized};`
       );
       const blob = new Blob([updatedDoc], { type: 'text/html' });
