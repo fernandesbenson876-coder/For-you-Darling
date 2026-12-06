@@ -3,35 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dilruba Dilnasheen — Every Lyric Reminds Me of You</title>
+  <title>100 Memories, 10 Songs — Made Just For You ♥</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-deep: #12070d;
-      --bg-wine: #240c18;
+      --bg-deep: #11060c;
+      --bg-wine: #260c19;
       --rose: #ff5c8a;
       --rose-soft: #ff9ebb;
       --gold: #f5c97b;
       --cream: #fff5f8;
       --muted: rgba(255, 240, 246, 0.68);
-      --glass: rgba(34, 13, 24, 0.72);
-      --border: rgba(255, 165, 195, 0.22);
+      --glass: rgba(34, 12, 24, 0.72);
+      --border: rgba(255, 165, 195, 0.24);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at 20% 15%, #3a1125 0%, var(--bg-wine) 45%, var(--bg-deep) 100%);
+      background: radial-gradient(circle at 50% 18%, #421229 0%, var(--bg-wine) 46%, var(--bg-deep) 100%);
       color: var(--cream);
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Ambient Floating Hearts & Glow */
+    /* Floating Hearts & Ambient Bokeh */
     #hearts-layer {
       position: fixed;
       inset: 0;
@@ -46,23 +46,23 @@
       color: var(--rose);
       opacity: 0;
       animation: floatUp linear forwards;
-      filter: drop-shadow(0 0 8px rgba(255, 92, 138, 0.45));
+      filter: drop-shadow(0 0 10px rgba(255, 92, 138, 0.55));
       user-select: none;
     }
 
     @keyframes floatUp {
-      0% { transform: translateY(0) scale(0.7) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.75; }
-      85% { opacity: 0.6; }
-      100% { transform: translateY(-112vh) scale(1.25) rotate(25deg); opacity: 0; }
+      0% { transform: translateY(0) scale(0.65) rotate(-8deg); opacity: 0; }
+      15% { opacity: 0.8; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(-112vh) scale(1.3) rotate(24deg); opacity: 0; }
     }
 
     .container {
       position: relative;
       z-index: 2;
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 28px 20px 80px;
+      padding: 24px 18px 80px;
     }
 
     /* Top Bar */
@@ -71,7 +71,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
       flex-wrap: wrap;
     }
 
@@ -79,68 +79,190 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 92, 138, 0.14);
+      background: rgba(255, 92, 138, 0.16);
       border: 1px solid var(--border);
       padding: 8px 16px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--rose-soft);
-      letter-spacing: 0.3px;
     }
 
     .top-actions {
       display: flex;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.07);
       border: 1px solid var(--border);
       color: var(--cream);
       padding: 9px 16px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
       transition: all 0.25s ease;
     }
 
     .btn-ghost:hover {
-      background: rgba(255, 92, 138, 0.22);
+      background: rgba(255, 92, 138, 0.24);
       border-color: var(--rose);
       transform: translateY(-1px);
     }
 
-    /* Hero Header */
+    /* Hero */
     .hero {
       text-align: center;
-      max-width: 720px;
-      margin: 0 auto 38px;
+      max-width: 760px;
+      margin: 0 auto 24px;
     }
 
     .hero h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
       font-weight: 600;
-      line-height: 1.12;
+      line-height: 1.1;
       background: linear-gradient(135deg, #fff5f8 15%, #ffc2d4 55%, var(--gold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .hero p {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: clamp(1.15rem, 2.3vw, 1.42rem);
+      font-size: clamp(1.1rem, 2.2vw, 1.38rem);
       color: var(--muted);
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
-    /* Main Stage Grid */
+    /* ============================================================
+       DYNAMIC 3D REVOLVING ORBIT STAGE (10 IMAGES PER SONG)
+       ============================================================ */
+    .orbit-showcase {
+      position: relative;
+      width: 100%;
+      height: 390px;
+      margin: 10px auto 28px;
+      perspective: 1200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 28px;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 92, 138, 0.14), rgba(17, 6, 12, 0.45) 72%);
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .orbit-center-heart {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 92, 138, 0.35), rgba(38, 12, 25, 0.9));
+      border: 1px solid rgba(245, 201, 123, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 5;
+      box-shadow: 0 0 36px rgba(255, 92, 138, 0.45);
+      animation: heartbeat 2.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.08); }
+      45% { transform: scale(0.98); }
+      65% { transform: scale(1.06); }
+    }
+
+    .orbit-center-heart span:first-child {
+      font-size: 1.7rem;
+      color: var(--rose);
+      line-height: 1;
+    }
+
+    .orbit-center-heart span:last-child {
+      font-size: 0.65rem;
+      color: var(--gold);
+      margin-top: 4px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .orbit-ring {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    .orbit-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 148px;
+      height: 186px;
+      margin-left: -74px;
+      margin-top: -93px;
+      border-radius: 18px;
+      padding: 6px 6px 24px;
+      background: linear-gradient(160deg, rgba(255, 245, 248, 0.96), rgba(255, 214, 227, 0.92));
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.65), 0 0 18px rgba(255, 92, 138, 0.35);
+      transition: box-shadow 0.3s ease;
+      cursor: pointer;
+      user-select: none;
+      will-change: transform, opacity;
+    }
+
+    .orbit-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .orbit-card .polaroid-tag {
+      position: absolute;
+      bottom: 4px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: #4a1228;
+    }
+
+    .orbit-badge {
+      position: absolute;
+      bottom: 14px;
+      right: 18px;
+      background: rgba(17, 6, 12, 0.78);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      color: var(--rose-soft);
+      z-index: 20;
+    }
+
+    @media (max-width: 640px) {
+      .orbit-showcase { height: 320px; }
+      .orbit-card { width: 112px; height: 144px; margin-left: -56px; margin-top: -72px; }
+    }
+
+    /* Main Player + Lyrics Stage */
     .stage {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
-      gap: 28px;
+      gap: 24px;
       align-items: stretch;
     }
 
@@ -154,193 +276,64 @@
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: 26px;
-      padding: 28px;
+      padding: 26px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
-    /* Vinyl Turntable Section */
-    .turntable-wrap {
+    /* Song Queue Pills */
+    .song-pills {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      position: relative;
-    }
-
-    .vinyl-stage {
-      position: relative;
-      width: min(320px, 76vw);
-      height: min(320px, 76vw);
-      margin: 10px auto 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .vinyl-glow {
-      position: absolute;
-      inset: -14px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 92, 138, 0.32), transparent 70%);
-      filter: blur(16px);
-      animation: pulseGlow 3.5s ease-in-out infinite;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(0.96); opacity: 0.65; }
-      50% { transform: scale(1.05); opacity: 1; }
-    }
-
-    .vinyl-disc {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background:
-        repeating-radial-gradient(
-          circle at center,
-          #161215 0px,
-          #161215 3px,
-          #241c21 4px,
-          #141013 6px
-        );
-      box-shadow:
-        0 18px 45px rgba(0, 0, 0, 0.75),
-        inset 0 0 0 3px rgba(245, 201, 123, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      animation: spinRecord 16s linear infinite;
-      animation-play-state: paused;
-    }
-
-    .vinyl-disc.playing {
-      animation-play-state: running;
-    }
-
-    @keyframes spinRecord {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    /* Subtle vinyl light sheen */
-    .vinyl-disc::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: conic-gradient(
-        from 35deg,
-        transparent 0deg,
-        rgba(255, 255, 255, 0.08) 35deg,
-        transparent 75deg,
-        transparent 180deg,
-        rgba(255, 194, 212, 0.09) 215deg,
-        transparent 255deg
-      );
-      pointer-events: none;
-    }
-
-    .photo-label {
-      width: 60%;
-      height: 60%;
-      border-radius: 50%;
-      border: 4px solid var(--gold);
-      overflow: hidden;
-      position: relative;
-      box-shadow: 0 0 25px rgba(0, 0, 0, 0.8);
-      background: #2b121e;
-    }
-
-    .photo-label img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: opacity 0.8s ease;
-    }
-
-    .spindle {
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #fff, var(--gold));
-      border: 2px solid #2b121e;
-      z-index: 4;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.6);
-    }
-
-    /* Tonearm */
-    .tonearm {
-      position: absolute;
-      top: -6px;
-      right: -12px;
-      width: 110px;
-      height: 140px;
-      pointer-events: none;
-      transform-origin: 86px 22px;
-      transform: rotate(-26deg);
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 5;
-    }
-
-    .tonearm.playing {
-      transform: rotate(2deg);
-    }
-
-    .photo-caption {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.18rem;
-      color: var(--rose-soft);
-      margin-bottom: 14px;
-      min-height: 28px;
-    }
-
-    .photo-dots {
-      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+      justify-content: center;
     }
 
-    .photo-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.25);
-      border: none;
-      cursor: pointer;
-      transition: all 0.25s;
-    }
-
-    .photo-dot.active {
-      background: var(--rose);
-      width: 22px;
+    .song-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
       border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
     }
 
-    /* Player Controls */
+    .song-pill:hover {
+      border-color: var(--rose);
+      color: #fff;
+    }
+
+    .song-pill.active {
+      background: linear-gradient(135deg, var(--rose), #c92a5b);
+      color: #fff;
+      border-color: transparent;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(255, 92, 138, 0.4);
+    }
+
     .track-meta {
-      margin-bottom: 14px;
+      text-align: center;
+      margin-bottom: 16px;
     }
 
     .track-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
+      font-size: 1.75rem;
       font-weight: 700;
       color: #fff;
     }
 
     .track-artist {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--gold);
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     .progress-wrap {
       width: 100%;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .progress-bar {
@@ -348,7 +341,6 @@
       height: 6px;
       background: rgba(255, 255, 255, 0.14);
       border-radius: 999px;
-      cursor: pointer;
       overflow: hidden;
       position: relative;
     }
@@ -358,7 +350,7 @@
       width: 0%;
       background: linear-gradient(90deg, var(--rose), var(--gold));
       border-radius: 999px;
-      transition: width 0.2s linear;
+      transition: width 0.25s linear;
     }
 
     .time-row {
@@ -373,17 +365,18 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .btn-play {
       background: linear-gradient(135deg, var(--rose), #d9386a);
       color: #fff;
       border: none;
-      padding: 13px 28px;
+      padding: 13px 26px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       cursor: pointer;
       box-shadow: 0 10px 26px rgba(255, 92, 138, 0.42);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -394,79 +387,62 @@
       box-shadow: 0 14px 30px rgba(255, 92, 138, 0.58);
     }
 
-    /* Lyrics Panel */
+    /* Chorus Lyrics Panel */
     .lyrics-card {
       display: flex;
       flex-direction: column;
-      height: 100%;
-      min-height: 470px;
+      justify-content: center;
+      min-height: 360px;
     }
 
     .lyrics-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 14px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
       margin-bottom: 16px;
     }
 
     .lyrics-header h2 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
+      font-size: 1.48rem;
       color: var(--gold);
     }
 
-    .lyrics-scroll {
-      flex: 1;
-      max-height: 410px;
-      overflow-y: auto;
-      padding-right: 8px;
-      scroll-behavior: smooth;
+    .lyrics-box {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-    }
-
-    .lyrics-scroll::-webkit-scrollbar { width: 5px; }
-    .lyrics-scroll::-webkit-scrollbar-thumb {
-      background: rgba(255, 92, 138, 0.35);
-      border-radius: 999px;
+      gap: 12px;
     }
 
     .lyric-line {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.25rem;
+      font-size: 1.32rem;
       line-height: 1.45;
-      color: rgba(255, 245, 248, 0.44);
+      color: rgba(255, 245, 248, 0.52);
+      padding: 6px 12px;
+      border-radius: 12px;
       transition: all 0.35s ease;
-      cursor: pointer;
-      padding: 4px 8px;
-      border-radius: 10px;
-    }
-
-    .lyric-line:hover {
-      color: rgba(255, 245, 248, 0.8);
     }
 
     .lyric-line.active {
       color: #fff;
-      font-size: 1.42rem;
+      font-size: 1.48rem;
       font-weight: 600;
-      background: rgba(255, 92, 138, 0.14);
+      background: rgba(255, 92, 138, 0.16);
       border-left: 3px solid var(--rose);
-      padding-left: 14px;
-      text-shadow: 0 0 18px rgba(255, 92, 138, 0.5);
+      text-shadow: 0 0 18px rgba(255, 92, 138, 0.55);
     }
 
     /* Love Notes Envelopes */
     .notes-section {
-      margin-top: 44px;
+      margin-top: 40px;
     }
 
     .section-heading {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .section-heading h2 {
@@ -475,46 +451,32 @@
       color: var(--cream);
     }
 
-    .section-heading p {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
     .notes-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+      gap: 18px;
     }
 
     .envelope-card {
       background: linear-gradient(155deg, rgba(48, 18, 34, 0.85), rgba(24, 9, 17, 0.9));
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 24px;
+      padding: 22px;
       cursor: pointer;
       transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
     }
 
     .envelope-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       border-color: var(--rose);
       box-shadow: 0 16px 36px rgba(255, 92, 138, 0.22);
-    }
-
-    .env-icon {
-      font-size: 1.7rem;
-      margin-bottom: 10px;
-      display: inline-block;
     }
 
     .envelope-card h3 {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.38rem;
       color: var(--gold);
-      margin-bottom: 6px;
+      margin: 8px 0 6px;
     }
 
     .envelope-card p {
@@ -526,13 +488,13 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(8, 3, 6, 0.82);
+      background: rgba(8, 3, 6, 0.84);
       backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 50;
+      z-index: 60;
     }
 
     .modal-backdrop.open { display: flex; }
@@ -541,20 +503,20 @@
       background: #1e0b15;
       border: 1px solid var(--border);
       border-radius: 26px;
-      max-width: 560px;
+      max-width: 580px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
-      padding: 30px;
+      padding: 28px;
       position: relative;
-      box-shadow: 0 28px 70px rgba(0,0,0,0.75);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78);
     }
 
     .modal-close {
       position: absolute;
-      top: 18px;
-      right: 18px;
-      background: rgba(255,255,255,0.08);
+      top: 16px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.08);
       border: none;
       color: #fff;
       width: 34px;
@@ -573,7 +535,6 @@
       margin-top: 14px;
     }
 
-    /* Form Controls inside Customizer */
     .field { margin-bottom: 16px; }
     .field label {
       display: block;
@@ -583,7 +544,7 @@
     }
     .field input, .field textarea {
       width: 100%;
-      background: rgba(255,255,255,0.06);
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
@@ -591,9 +552,18 @@
       font-family: inherit;
       font-size: 0.9rem;
     }
-    .field textarea { min-height: 85px; resize: vertical; }
+    .field textarea { min-height: 82px; resize: vertical; }
 
-    /* Hidden YouTube Audio Container */
+    /* Lightbox Preview when clicking a revolving photo */
+    #lightbox-img {
+      width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      border-radius: 16px;
+      margin-top: 10px;
+    }
+
+    /* Hidden YouTube Audio Player */
     #yt-hidden-player {
       position: fixed;
       width: 1px;
@@ -611,74 +581,66 @@
 
   <div class="container">
     <div class="topbar">
-      <div class="pill-tag">♥ Made just for you</div>
+      <div class="pill-tag" id="photo-counter-pill">♥ 100 Memories • 10 Chorus Medley</div>
       <div class="top-actions">
+        <button class="btn-ghost" onclick="shuffleOrbitPhotos()">↻ Shuffle 10 Photos</button>
         <button class="btn-ghost" onclick="burstHearts(24)">Shower Hearts ♥</button>
-        <button class="btn-ghost" onclick="openCustomizer()">Personalize & Export HTML</button>
+        <button class="btn-ghost" onclick="openCustomizer()">Upload 100 Photos & Export</button>
       </div>
     </div>
 
     <header class="hero">
-      <h1 id="display-title">Every Lyric Reminds Me of You</h1>
+      <h1 id="display-title">Every Song & Every Frame Reminds Me of You</h1>
       <p id="display-subtitle">
-        “You might not have even heard this song yet… it wasn’t ‘our song’ before.
-        It just happened to play, and every single word sounded like you.”
+        “Some songs weren’t ‘our songs’ before—until every chorus started sounding like you,
+        and every memory started revolving around your smile.”
       </p>
     </header>
 
+    <!-- Dynamic 3D Wave/Orbit Revolving Gallery (10 random photos per song) -->
+    <section class="orbit-showcase">
+      <div class="orbit-center-heart">
+        <span>♥</span>
+        <span id="orbit-song-num">Track 1 / 11</span>
+      </div>
+      <div class="orbit-ring" id="orbit-ring"></div>
+      <div class="orbit-badge" id="orbit-badge">Showing 10 random memories for this chorus • Tap any photo</div>
+    </section>
+
     <main class="stage">
-      <!-- Left: Spinning Photo Record -->
-      <section class="card turntable-wrap">
-        <div class="vinyl-stage">
-          <div class="vinyl-glow"></div>
-
-          <!-- Tonearm SVG -->
-          <svg class="tonearm" id="tonearm" viewBox="0 0 110 140" fill="none">
-            <circle cx="86" cy="22" r="14" fill="#2d1924" stroke="#f5c97b" stroke-width="2.5"/>
-            <path d="M86 22 L42 98 L28 116" stroke="#f5c97b" stroke-width="4" stroke-linecap="round"/>
-            <rect x="20" y="110" width="14" height="20" rx="3" transform="rotate(35 20 110)" fill="#ff5c8a"/>
-          </svg>
-
-          <div class="vinyl-disc" id="vinyl-disc">
-            <div class="photo-label">
-              <img id="vinyl-photo" src="" alt="Us" />
-            </div>
-            <div class="spindle"></div>
-          </div>
-        </div>
-
-        <div class="photo-caption" id="photo-caption"></div>
-        <div class="photo-dots" id="photo-dots"></div>
+      <!-- Left: Chorus Medley Player -->
+      <section class="card">
+        <div class="song-pills" id="song-pills"></div>
 
         <div class="track-meta">
-          <div class="track-title" id="track-title">Dilruba Dilnasheen</div>
-          <div class="track-artist" id="track-artist">Rito Riba • Playing just for you</div>
+          <div class="track-title" id="track-title">Dilruba Dilnasheen (Chorus)</div>
+          <div class="track-artist" id="track-artist">Rito Riba • Chorus Snippet</div>
         </div>
 
         <div class="progress-wrap">
-          <div class="progress-bar" id="progress-bar" onclick="seekAudio(event)">
+          <div class="progress-bar">
             <div class="progress-fill" id="progress-fill"></div>
           </div>
           <div class="time-row">
             <span id="time-current">0:00</span>
-            <span id="time-total">3:33</span>
+            <span id="time-total">0:26</span>
           </div>
         </div>
 
         <div class="controls-row">
-          <button class="btn-ghost" onclick="prevPhoto()">◀ Photo</button>
-          <button class="btn-play" id="play-btn" onclick="togglePlay()">▶ Play Song</button>
-          <button class="btn-ghost" onclick="nextPhoto()">Photo ▶</button>
+          <button class="btn-ghost" onclick="prevSong()">⏮ Prev Chorus</button>
+          <button class="btn-play" id="play-btn" onclick="togglePlay()">▶ Play Chorus Medley</button>
+          <button class="btn-ghost" onclick="nextSong()">Next Chorus ⏭</button>
         </div>
       </section>
 
-      <!-- Right: Synchronized Lyrics -->
+      <!-- Right: Chorus Lyrics -->
       <section class="card lyrics-card">
         <div class="lyrics-header">
-          <h2>Lyrics That Sound Like You</h2>
-          <span style="font-size:0.8rem; color:var(--muted);">Tap any line to jump</span>
+          <h2>Chorus Lines For You</h2>
+          <span style="font-size:0.78rem; color:var(--muted);">Auto-advances to next song</span>
         </div>
-        <div class="lyrics-scroll" id="lyrics-container"></div>
+        <div class="lyrics-box" id="lyrics-container"></div>
       </section>
     </main>
 
@@ -686,7 +648,6 @@
     <section class="notes-section">
       <div class="section-heading">
         <h2>Little Notes Left For You</h2>
-        <p>Tap an envelope to open what I wrote for you</p>
       </div>
       <div class="notes-grid" id="notes-grid"></div>
     </section>
@@ -696,22 +657,38 @@
   <div class="modal-backdrop" id="letter-modal" onclick="closeModal('letter-modal')">
     <div class="modal-box" onclick="event.stopPropagation()">
       <button class="modal-close" onclick="closeModal('letter-modal')">✕</button>
-      <div style="color:var(--rose); font-size:0.85rem; letter-spacing:1px; text-transform:uppercase;">For You</div>
+      <div style="color:var(--rose); font-size:0.82rem; letter-spacing:1px; text-transform:uppercase;">For You</div>
       <h2 id="modal-letter-title" style="font-family:'Cormorant Garamond',serif; font-size:1.9rem; color:var(--gold); margin-top:4px;"></h2>
       <div class="letter-body" id="modal-letter-body"></div>
     </div>
   </div>
 
-  <!-- Customizer & Standalone Exporter Modal -->
+  <!-- Photo Zoom Lightbox -->
+  <div class="modal-backdrop" id="photo-modal" onclick="closeModal('photo-modal')">
+    <div class="modal-box" onclick="event.stopPropagation()" style="text-align:center;">
+      <button class="modal-close" onclick="closeModal('photo-modal')">✕</button>
+      <img id="lightbox-img" src="" alt="Memory" />
+      <p id="lightbox-caption" style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.3rem; color:var(--gold); margin-top:12px;"></p>
+    </div>
+  </div>
+
+  <!-- Customizer & 100-Photo Exporter Modal -->
   <div class="modal-backdrop" id="customizer-modal" onclick="closeModal('customizer-modal')">
     <div class="modal-box" onclick="event.stopPropagation()">
       <button class="modal-close" onclick="closeModal('customizer-modal')">✕</button>
       <h2 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; color:var(--gold); margin-bottom:6px;">
-        Personalize & Export
+        Upload Up to 100 Photos & Export
       </h2>
-      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:18px;">
-        Add your photos & personal notes, then export a ready-to-upload <code>index.html</code> file for GitHub Pages.
+      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:16px;">
+        Select up to 100 photos of her / both of you (automatically compressed so GitHub loads fast!).
+        Every song randomly picks 10 photos to revolve in 3D.
       </p>
+
+      <div class="field">
+        <label>Select Photos (up to 100 images at once)</label>
+        <input type="file" id="inp-photos" accept="image/*" multiple onchange="handleBulkPhotoUpload(event)" />
+        <div id="upload-status" style="font-size:0.8rem; color:var(--gold); margin-top:6px;"></div>
+      </div>
 
       <div class="field">
         <label>Main Heading</label>
@@ -721,11 +698,6 @@
       <div class="field">
         <label>Subtitle / Story Note</label>
         <textarea id="inp-subtitle"></textarea>
-      </div>
-
-      <div class="field">
-        <label>Upload Photos of Her / Both of You (select multiple)</label>
-        <input type="file" id="inp-photos" accept="image/*" multiple onchange="handlePhotoUpload(event)" />
       </div>
 
       <div class="field">
@@ -746,7 +718,7 @@
         <textarea id="inp-note3-body"></textarea>
       </div>
 
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;">
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
         <button class="btn-play" onclick="applyEdits()">Save Changes</button>
         <button class="btn-ghost" onclick="exportStandaloneHTML()">Download index.html for GitHub</button>
       </div>
@@ -755,109 +727,371 @@
 
   <script>
     /* ============================================================
-       EMBEDDED CONFIGURATION (Automatically saved when exported)
+       10-SONG CHORUS MEDLEY + 100-IMAGE POOL CONFIGURATION
        ============================================================ */
+    function makePlaceholderSVG(num) {
+      const palettes = [
+        ["#ff758f", "#2b0d1b"],
+        ["#f5c97b", "#2a121d"],
+        ["#ff4d6d", "#1f0914"],
+        ["#c77dff", "#230c29"],
+        ["#ff8fa3", "#30101f"]
+      ];
+      const [c1, c2] = palettes[num % palettes.length];
+      return "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360">
+          <defs><radialGradient id="g" cx="50%" cy="38%" r="70%">
+            <stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/>
+          </radialGradient></defs>
+          <rect width="300" height="360" fill="url(#g)"/>
+          <text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" font-size="68" fill="#fff5f8">♥</text>
+          <text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="20" fill="#fff5f8">Memory #${num}</text>
+        </svg>`
+      );
+    }
+
+    // Default 100-slot gallery ready for your 100 uploaded photos
+    const DEFAULT_100_PHOTOS = Array.from({ length: 100 }, (_, i) => ({
+      src: makePlaceholderSVG(i + 1),
+      caption: `Memory #${i + 1} ♥`
+    }));
+
     let CONFIG = {
-      youtubeVideoId: "qbyKc4JBMdE",
-      title: "Every Lyric Reminds Me of You",
-      subtitle: "“You might not have even heard this song yet… it wasn’t ‘our song’ before. It just happened to play, and every single word sounded like you.”",
-      photos: [
+      title: "Every Song & Every Frame Reminds Me of You",
+      subtitle: "“Some songs weren’t ‘our songs’ before—until every chorus started sounding like you, and every memory started revolving around your smile.”",
+      photos: DEFAULT_100_PHOTOS,
+      songs: [
         {
-          src: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><radialGradient id="g" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="#ff8fab"/><stop offset="100%" stop-color="#2b0d1b"/></radialGradient></defs><rect width="400" height="400" fill="url(#g)"/><text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" font-size="92" fill="#fff5f8">♥</text><text x="50%" y="66%" dominant-baseline="middle" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="22" fill="#f5c97b">Add Your Photos Here</text></svg>`),
-          caption: "Tap 'Personalize & Export HTML' above to add our photos ♥"
+          videoId: "qbyKc4JBMdE",
+          title: "Dilruba Dilnasheen",
+          artist: "Rito Riba",
+          start: 48,
+          end: 74,
+          lyrics: [
+            { t: 48, text: "Dilruba dil-nasheen, ba-khuda tu haseen" },
+            { t: 53, text: "Tere jaisi hoor na koi…" },
+            { t: 57, text: "Tum mile gul khile, gul khile jo tum mile" },
+            { t: 63, text: "Gulzar zindagi yeh ho gayi ♥" }
+          ]
+        },
+        {
+          videoId: "NVMa86cxU-k",
+          title: "Zulfein",
+          artist: "Mehul Mahesh & DJ Aynik",
+          start: 9,
+          end: 36,
+          lyrics: [
+            { t: 9, text: "Tere gaalon pe bikhri hain zulfein banke baadal" },
+            { t: 16, text: "Teri aankhon pe de rahi hai pehra kaali kaajal" },
+            { t: 23, text: "Dekh ke mera dil inhein ho jaata hai ghaayal" },
+            { t: 30, text: "Dekh meri aankhein inhein ho jaati hain paagal ♥" }
+          ]
+        },
+        {
+          videoId: "1nWQs6IxTrY",
+          title: "Tum Tak",
+          artist: "A.R. Rahman, Javed Ali",
+          start: 38,
+          end: 66,
+          lyrics: [
+            { t: 38, text: "Tum tak tum tak arzi meri, phir aage jo marzi" },
+            { t: 45, text: "Tum tak tum tak arzi meri, phir teri jo marzi" },
+            { t: 52, text: "Meri har dushwari bas tum tak, meri har hoshiyari bas tum tak" },
+            { t: 59, text: "Meri ishq khumaari bas tum tak ♥" }
+          ]
+        },
+        {
+          videoId: "MZyWIUbAdZo",
+          title: "Tum Se",
+          artist: "Sachin-Jigar, Raghav Chaitanya",
+          start: 60,
+          end: 88,
+          lyrics: [
+            { t: 60, text: "Tum se kiran dhoop ki, tum se siyaah raat hai" },
+            { t: 67, text: "Tum bin main bin baat ka, tum ho tabhi kuch baat hai" },
+            { t: 74, text: "Sawaalon ka jawaab hai ya khud hi tu ek sawaal hai" },
+            { t: 81, text: "Jitni bhi taareef karun main woh kam hai, kasam se tu kamaal hai ♥" }
+          ]
+        },
+        {
+          videoId: "CnEqrgMlWLQ",
+          title: "I Think They Call This Love",
+          artist: "Matthew Ifield",
+          start: 44,
+          end: 72,
+          lyrics: [
+            { t: 44, text: "All I dream of is your eyes" },
+            { t: 51, text: "All I long for is your touch" },
+            { t: 58, text: "And darling, something tells me that's enough" },
+            { t: 64, text: "You can say that I'm a fool, I don't know much — I think they call this love ♥" }
+          ]
+        },
+        {
+          videoId: "atRzwlp0iDk",
+          title: "Until I Found You",
+          artist: "Stephen Sanchez ft. Em Beihold",
+          start: 46,
+          end: 74,
+          lyrics: [
+            { t: 46, text: "Georgia, wrap me up in all your..." },
+            { t: 52, text: "I want you in my arms, oh, let me hold you" },
+            { t: 59, text: "I'll never let you go again like I did" },
+            { t: 66, text: "Oh, I used to say I would never fall in love again until I found her ♥" }
+          ]
+        },
+        {
+          videoId: "ZWrhh8iMvhE",
+          title: "Can't Take My Eyes Off You",
+          artist: "Frankie Valli",
+          start: 86,
+          end: 116,
+          lyrics: [
+            { t: 86, text: "I love you, baby, and if it's quite alright" },
+            { t: 93, text: "I need you, baby, to warm the lonely night" },
+            { t: 100, text: "I love you, baby, trust in me when I say:" },
+            { t: 108, text: "Oh, pretty baby, don't bring me down, I pray ♥" }
+          ]
+        },
+        {
+          videoId: "4adZ7AguVcw",
+          title: "blue",
+          artist: "yung kai",
+          start: 47,
+          end: 75,
+          lyrics: [
+            { t: 47, text: "I'll imagine we fell in love, I'll nap under moonlight skies with you" },
+            { t: 54, text: "I think I'll picture us, you with the waves" },
+            { t: 61, text: "The ocean's colors on your face" },
+            { t: 68, text: "I'll leave my heart with your air, so let me fly with you ♥" }
+          ]
+        },
+        {
+          videoId: "AQ-P5RR7r40",
+          title: "Sairat Zaala Ji",
+          artist: "Ajay-Atul, Chinmayi Sripada",
+          start: 94,
+          end: 124,
+          lyrics: [
+            { t: 94, text: "Aabhal bharun aala, manaat yaadanchya" },
+            { t: 101, text: "Kavalya manaat ya, sairat zaala ji" },
+            { t: 108, text: "Sairat zaala ji, sairat zaala ji ♥" }
+          ]
+        },
+        {
+          videoId: "VYdWSp8pIjg",
+          title: "Kadhi Tu",
+          artist: "Hrishikesh Ranade (Mumbai Pune Mumbai)",
+          start: 16,
+          end: 46,
+          lyrics: [
+            { t: 16, text: "Kadhi tu rimjhim jharnari barsaat" },
+            { t: 23, text: "Kadhi tu chamcham karnari chandnyat" },
+            { t: 31, text: "Kadhi tu kosaltya dhara thaiman vara" },
+            { t: 39, text: "Bijlichi nakshi ambarat ♥" }
+          ]
+        },
+        {
+          videoId: "9HNx1NIwdAc",
+          title: "Kaakan",
+          artist: "Shankar Mahadevan & Neha Rajpal",
+          start: 74,
+          end: 106,
+          lyrics: [
+            { t: 74, text: "Sukhacha sparsh tu nava, tujhavin urena arth jeevana" },
+            { t: 82, text: "Ujalale tujhya hasnyane kan-kan" },
+            { t: 91, text: "Aan chandra ha haatache kaakan ♥" }
+          ]
         }
-      ],
-      lyrics: [
-        { time: 0, text: "♪ Intro — Close your eyes and listen… ♪" },
-        { time: 24, text: "Qaabil-e-taareef tu, apsara’on jaisi huu-ba-huu" },
-        { time: 30, text: "Dikhe nigaahon ko tu ku-ba-ku, tera asar hardam mere ru-ba-ru" },
-        { time: 37, text: "Mehbooba main deevaana, I just wanna tell you jaana" },
-        { time: 43, text: "Teri ada’on ke qatre shabnami…" },
-        { time: 48, text: "Dilruba dil-nasheen, ba-khuda tu haseen" },
-        { time: 53, text: "Tere jaisi hoor na koi…" },
-        { time: 57, text: "Tum mile gul khile, gul khile jo tum mile" },
-        { time: 63, text: "Gulzar zindagi yeh ho gayi…" },
-        { time: 70, text: "Dilruba dil-nasheen, dilruba dil-nasheen ♥" },
-        { time: 81, text: "Main bhoolne laga hoon kaam-kaaj sab kyun" },
-        { time: 87, text: "Kyunki tuney hai zehan ko qaid kar liya" },
-        { time: 92, text: "Khalbali machi hai, akl na bachi hai" },
-        { time: 98, text: "Dakhl tuney zindagi mein iss qadar diya" },
-        { time: 103, text: "Bana main Majnu mastaana, aashiq puraana" },
-        { time: 109, text: "Sun le dil-phenk hoon nahin…" },
-        { time: 114, text: "Mehbooba main deevaana, I just wanna tell you jaana" },
-        { time: 119, text: "Teri ada’on ke qatre shabnami…" },
-        { time: 124, text: "Dilruba dil-nasheen, ba-khuda tu haseen" },
-        { time: 129, text: "Tere jaisi hoor na koi…" },
-        { time: 134, text: "Tum mile gul khile, gul khile jo tum mile" },
-        { time: 140, text: "Gulzar zindagi yeh ho gayi ♥" },
-        { time: 152, text: "Kya cheez hai, kya cheez hai, tu kya cheez hai…" },
-        { time: 159, text: "O meri dilruba…" },
-        { time: 165, text: "Yeh tera noor hai, ya suroor hai" },
-        { time: 171, text: "Fitoor tera chadh chuka hai, meri dilruba ♥" }
       ],
       notes: [
         {
           icon: "💌",
-          title: "Why This Song?",
-          preview: "You probably haven't even heard this track yet…",
-          body: "Honestly, this wasn’t 'our song' before—I don’t even know if you’ve heard it yet.\n\nBut the first time it played, every single line made me pause and picture you. Some songs don't become special because of memories we already made; they become special because they feel like you from the very first listen."
+          title: "Why These 10 Choruses?",
+          preview: "Every single hook feels like a piece of our story…",
+          body: "Some of these songs weren't even 'our songs' yet—especially Dilruba Dilnasheen—but every time their chorus plays, it immediately makes me think of you.\n\nSo I stitched the best part of every song together just for you."
         },
         {
-          icon: "✨",
-          title: "What I Adore About You",
-          preview: "The little things you don't even notice you do…",
-          body: "It’s the effortless way you brighten my mood without even trying, the warmth in your voice, and the peace I feel whenever I'm talking to you.\n\n'Tum mile gul khile, gulzar zindagi yeh ho gayi'—that line sums it up better than I ever could."
+          icon: "🎞️",
+          title: "100 Moments, Always Revolving",
+          preview: "10 random memories orbiting every track…",
+          body: "Every time a new chorus starts, 10 random photos from our 100 memories swirl around the screen—because no matter what song is playing in the background, you're always at the center of my world."
         },
         {
           icon: "🌹",
-          title: "A Little Promise",
-          preview: "For all the days ahead of us…",
-          body: "Whether we're celebrating big milestones or just sharing quiet, ordinary moments, I’m always cheering for you and grateful to have you in my life.\n\nWhenever you miss me, open this page and hit play."
+          title: "For Always",
+          preview: "Open this whenever you want to smile…",
+          body: "Whenever you miss me or just want a reminder of how much you mean to me, hit play and watch our memories spin. ♥"
         }
       ]
     };
 
     /* ============================================================
-       YOUTUBE AUDIO ENGINE & STATE
+       DYNAMIC 3D WAVE-ORBIT ENGINE (10 RANDOM PHOTOS PER SONG)
+       ============================================================ */
+    let activeOrbitPhotos = [];
+    let orbitAngle = 0;
+    let isOrbitPausedByHover = false;
+
+    function pickTenRandomPhotos() {
+      const pool = [...CONFIG.photos];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      activeOrbitPhotos = pool.slice(0, Math.min(10, pool.length));
+      renderOrbitCards();
+    }
+
+    function renderOrbitCards() {
+      const ring = document.getElementById('orbit-ring');
+      ring.innerHTML = activeOrbitPhotos.map((p, i) => `
+        <div class="orbit-card" id="orbit-card-${i}"
+             onmouseenter="isOrbitPausedByHover=true"
+             onmouseleave="isOrbitPausedByHover=false"
+             onclick="openPhotoLightbox(${i})">
+          <img src="${p.src}" alt="Memory" />
+          <div class="polaroid-tag">${p.caption || 'Us ♥'}</div>
+        </div>
+      `).join('');
+    }
+
+    function animateDynamicOrbit(timestamp) {
+      const count = activeOrbitPhotos.length;
+      if (count > 0) {
+        // Organic breathing speed: smoothly accelerates and glides like a wave
+        const baseSpeed = isPlaying ? 0.0095 : 0.0038;
+        const dynamicWave = Math.sin(timestamp * 0.0012) * 0.0025;
+        if (!isOrbitPausedByHover) {
+          orbitAngle += baseSpeed + dynamicWave;
+        }
+
+        const isMobile = window.innerWidth < 640;
+        const radiusX = isMobile ? 138 : 340;
+        const radiusZ = isMobile ? 110 : 210;
+
+        for (let i = 0; i < count; i++) {
+          const card = document.getElementById(`orbit-card-${i}`);
+          if (!card) continue;
+
+          const theta = orbitAngle + (i / count) * Math.PI * 2;
+          const x = Math.sin(theta) * radiusX;
+          const z = Math.cos(theta) * radiusZ;
+          // Figure-8 vertical undulation + gentle tilt so it moves dynamically, not like a flat clock
+          const y = Math.sin(theta * 2 + timestamp * 0.0015) * (isMobile ? 22 : 36);
+          const tiltZ = Math.cos(theta) * 8;
+          const scale = 0.68 + ((z + radiusZ) / (2 * radiusZ)) * 0.46;
+          const opacity = 0.42 + ((z + radiusZ) / (2 * radiusZ)) * 0.58;
+
+          card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) scale(${scale.toFixed(3)}) rotateZ(${tiltZ.toFixed(1)}deg)`;
+          card.style.zIndex = Math.round(z + 300);
+          card.style.opacity = opacity.toFixed(2);
+        }
+      }
+      requestAnimationFrame(animateDynamicOrbit);
+    }
+
+    function shuffleOrbitPhotos() {
+      pickTenRandomPhotos();
+      burstHearts(12);
+    }
+
+    function openPhotoLightbox(idx) {
+      const item = activeOrbitPhotos[idx];
+      if (!item) return;
+      document.getElementById('lightbox-img').src = item.src;
+      document.getElementById('lightbox-caption').textContent = item.caption || 'Us ♥';
+      document.getElementById('photo-modal').classList.add('open');
+    }
+
+    /* ============================================================
+       YOUTUBE CHORUS MEDLEY PLAYER
        ============================================================ */
     let ytPlayer = null;
     let ytReady = false;
     let isPlaying = false;
-    let currentPhotoIdx = 0;
+    let currentSongIdx = 0;
     let activeLyricIdx = -1;
-    let photoCycleTimer = null;
+    let isTransitioning = false;
 
-    // Load YouTube IFrame API
-    const tag = document.createElement('script');
-    tag.src = "https://www.youtube.com/iframe_api";
-    document.head.appendChild(tag);
+    const ytTag = document.createElement('script');
+    ytTag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(ytTag);
 
     function onYouTubeIframeAPIReady() {
+      const firstSong = CONFIG.songs[0];
       ytPlayer = new YT.Player('yt-hidden-player', {
         height: '1',
         width: '1',
-        videoId: CONFIG.youtubeVideoId,
+        videoId: firstSong.videoId,
         playerVars: {
           autoplay: 0,
           controls: 0,
           rel: 0,
-          playsinline: 1
+          playsinline: 1,
+          start: firstSong.start
         },
         events: {
           onReady: () => {
             ytReady = true;
-            const dur = ytPlayer.getDuration();
-            if (dur) document.getElementById('time-total').textContent = formatTime(dur);
+            loadSongUI(0, false);
           },
           onStateChange: (e) => {
             if (e.data === YT.PlayerState.PLAYING) {
-              setPlayingUI(true);
-            } else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) {
-              setPlayingUI(false);
+              isPlaying = true;
+              isTransitioning = false;
+              document.getElementById('play-btn').textContent = '❚❚ Pause Medley';
+            } else if (e.data === YT.PlayerState.PAUSED) {
+              isPlaying = false;
+              document.getElementById('play-btn').textContent = '▶ Play Chorus Medley';
+            } else if (e.data === YT.PlayerState.ENDED) {
+              nextSong();
             }
           }
         }
       });
+    }
+
+    function loadSongUI(idx, autoPlay = true) {
+      currentSongIdx = (idx + CONFIG.songs.length) % CONFIG.songs.length;
+      const song = CONFIG.songs[currentSongIdx];
+      activeLyricIdx = -1;
+
+      // Pick 10 fresh random photos for every song!
+      pickTenRandomPhotos();
+
+      document.getElementById('track-title').textContent = `${song.title} (Chorus)`;
+      document.getElementById('track-artist').textContent = `${song.artist} • Track ${currentSongIdx + 1} of ${CONFIG.songs.length}`;
+      document.getElementById('orbit-song-num').textContent = `Track ${currentSongIdx + 1} / ${CONFIG.songs.length}`;
+
+      const dur = song.end - song.start;
+      document.getElementById('time-current').textContent = '0:00';
+      document.getElementById('time-total').textContent = formatTime(dur);
+      document.getElementById('progress-fill').style.width = '0%';
+
+      // Highlight active pill
+      document.querySelectorAll('.song-pill').forEach((el, i) => {
+        el.classList.toggle('active', i === currentSongIdx);
+      });
+
+      // Render lyrics for this chorus
+      const lBox = document.getElementById('lyrics-container');
+      lBox.innerHTML = song.lyrics.map((l, i) =>
+        `<div class="lyric-line ${i === 0 ? 'active' : ''}">${l.text}</div>`
+      ).join('');
+
+      if (ytReady && ytPlayer) {
+        if (autoPlay) {
+          ytPlayer.loadVideoById({
+            videoId: song.videoId,
+            startSeconds: song.start
+          });
+        } else {
+          ytPlayer.cueVideoById({
+            videoId: song.videoId,
+            startSeconds: song.start
+          });
+        }
+      }
     }
 
     function togglePlay() {
@@ -865,143 +1099,104 @@
       if (isPlaying) {
         ytPlayer.pauseVideo();
       } else {
+        const song = CONFIG.songs[currentSongIdx];
+        const cur = ytPlayer.getCurrentTime ? ytPlayer.getCurrentTime() : 0;
+        if (cur < song.start || cur >= song.end) {
+          ytPlayer.seekTo(song.start, true);
+        }
         ytPlayer.playVideo();
-        burstHearts(12);
+        burstHearts(14);
       }
     }
 
-    function setPlayingUI(playing) {
-      isPlaying = playing;
-      const disc = document.getElementById('vinyl-disc');
-      const arm = document.getElementById('tonearm');
-      const btn = document.getElementById('play-btn');
-      if (playing) {
-        disc.classList.add('playing');
-        arm.classList.add('playing');
-        btn.textContent = '❚❚ Pause Song';
-        startPhotoCycle();
-      } else {
-        disc.classList.remove('playing');
-        arm.classList.remove('playing');
-        btn.textContent = '▶ Play Song';
-        stopPhotoCycle();
-      }
+    function nextSong() {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      loadSongUI(currentSongIdx + 1, true);
+      burstHearts(10);
     }
 
-    function seekAudio(e) {
-      if (!ytReady || !ytPlayer) return;
-      const rect = e.currentTarget.getBoundingClientRect();
-      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      const dur = ytPlayer.getDuration() || 213;
-      ytPlayer.seekTo(ratio * dur, true);
-    }
-
-    function seekToSeconds(sec) {
-      if (!ytReady || !ytPlayer) return;
-      ytPlayer.seekTo(sec, true);
-      if (!isPlaying) ytPlayer.playVideo();
+    function prevSong() {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      loadSongUI(currentSongIdx - 1, true);
     }
 
     function formatTime(sec) {
-      sec = Math.floor(sec || 0);
+      sec = Math.max(0, Math.floor(sec || 0));
       const m = Math.floor(sec / 60);
       const s = sec % 60;
       return `${m}:${s < 10 ? '0' : ''}${s}`;
     }
 
-    // Sync loop for progress bar & lyrics
+    // Monitor chorus end timestamp & sync lyrics
     setInterval(() => {
-      if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
-      const cur = ytPlayer.getCurrentTime() || 0;
-      const dur = ytPlayer.getDuration() || 213;
-      document.getElementById('time-current').textContent = formatTime(cur);
-      document.getElementById('time-total').textContent = formatTime(dur);
-      document.getElementById('progress-fill').style.width = `${(cur / dur) * 100}%`;
+      if (!ytReady || !ytPlayer || !isPlaying || typeof ytPlayer.getCurrentTime !== 'function') return;
+      const song = CONFIG.songs[currentSongIdx];
+      const cur = ytPlayer.getCurrentTime();
+      const elapsed = Math.max(0, cur - song.start);
+      const total = Math.max(1, song.end - song.start);
 
-      // Find active lyric
-      let idx = 0;
-      for (let i = 0; i < CONFIG.lyrics.length; i++) {
-        if (cur >= CONFIG.lyrics[i].time) idx = i;
+      document.getElementById('time-current').textContent = formatTime(elapsed);
+      document.getElementById('progress-fill').style.width = `${Math.min(100, (elapsed / total) * 100)}%`;
+
+      // Auto-advance immediately after chorus finishes
+      if (cur >= song.end && !isTransitioning) {
+        nextSong();
+        return;
       }
-      if (idx !== activeLyricIdx) {
-        activeLyricIdx = idx;
-        const lines = document.querySelectorAll('.lyric-line');
-        lines.forEach((el, i) => el.classList.toggle('active', i === idx));
-        if (lines[idx]) {
-          lines[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
+
+      // Highlight current chorus line
+      let lIdx = 0;
+      for (let i = 0; i < song.lyrics.length; i++) {
+        if (cur >= song.lyrics[i].t) lIdx = i;
       }
-    }, 300);
+      if (lIdx !== activeLyricIdx) {
+        activeLyricIdx = lIdx;
+        document.querySelectorAll('.lyric-line').forEach((el, i) => {
+          el.classList.toggle('active', i === lIdx);
+        });
+      }
+    }, 250);
 
     /* ============================================================
-       PHOTOS, LYRICS & NOTES RENDERING
+       FLOATING HEARTS & UI RENDERING
        ============================================================ */
-    function renderAll() {
-      document.getElementById('display-title').textContent = CONFIG.title;
-      document.getElementById('display-subtitle').textContent = CONFIG.subtitle;
-
-      renderPhoto();
-      renderLyrics();
-      renderNotes();
+    function spawnHeart() {
+      const layer = document.getElementById('hearts-layer');
+      const h = document.createElement('div');
+      h.className = 'floating-heart';
+      const icons = ['♥', '❤', '❥', '♡'];
+      h.textContent = icons[Math.floor(Math.random() * icons.length)];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = (14 + Math.random() * 22) + 'px';
+      const dur = 6 + Math.random() * 6;
+      h.style.animationDuration = dur + 's';
+      layer.appendChild(h);
+      setTimeout(() => h.remove(), dur * 1000);
     }
 
-    function renderPhoto() {
-      const photos = CONFIG.photos;
-      if (!photos.length) return;
-      currentPhotoIdx = currentPhotoIdx % photos.length;
-      const item = photos[currentPhotoIdx];
-      const img = document.getElementById('vinyl-photo');
-      img.style.opacity = 0;
-      setTimeout(() => {
-        img.src = item.src;
-        img.style.opacity = 1;
-      }, 180);
-      document.getElementById('photo-caption').textContent = item.caption || '';
+    setInterval(spawnHeart, 850);
 
-      const dots = document.getElementById('photo-dots');
-      dots.innerHTML = photos.map((_, i) =>
-        `<button class="photo-dot ${i === currentPhotoIdx ? 'active' : ''}" onclick="goPhoto(${i})"></button>`
-      ).join('');
-    }
-
-    function nextPhoto() {
-      currentPhotoIdx = (currentPhotoIdx + 1) % CONFIG.photos.length;
-      renderPhoto();
-    }
-
-    function prevPhoto() {
-      currentPhotoIdx = (currentPhotoIdx - 1 + CONFIG.photos.length) % CONFIG.photos.length;
-      renderPhoto();
-    }
-
-    function goPhoto(i) {
-      currentPhotoIdx = i;
-      renderPhoto();
-    }
-
-    function startPhotoCycle() {
-      stopPhotoCycle();
-      if (CONFIG.photos.length > 1) {
-        photoCycleTimer = setInterval(nextPhoto, 5500);
+    function burstHearts(count = 16) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(spawnHeart, i * 65);
       }
     }
 
-    function stopPhotoCycle() {
-      if (photoCycleTimer) clearInterval(photoCycleTimer);
-    }
+    function renderStaticUI() {
+      document.getElementById('display-title').textContent = CONFIG.title;
+      document.getElementById('display-subtitle').textContent = CONFIG.subtitle;
+      document.getElementById('photo-counter-pill').textContent =
+        `♥ ${CONFIG.photos.length} Memories • ${CONFIG.songs.length} Chorus Medley`;
 
-    function renderLyrics() {
-      const container = document.getElementById('lyrics-container');
-      container.innerHTML = CONFIG.lyrics.map((line, i) =>
-        `<div class="lyric-line" onclick="seekToSeconds(${line.time})">${line.text}</div>`
+      document.getElementById('song-pills').innerHTML = CONFIG.songs.map((s, i) =>
+        `<button class="song-pill ${i === currentSongIdx ? 'active' : ''}" onclick="loadSongUI(${i}, true)">${i + 1}. ${s.title}</button>`
       ).join('');
-    }
 
-    function renderNotes() {
-      const grid = document.getElementById('notes-grid');
-      grid.innerHTML = CONFIG.notes.map((n, i) => `
+      document.getElementById('notes-grid').innerHTML = CONFIG.notes.map((n, i) => `
         <div class="envelope-card" onclick="openLetter(${i})">
-          <div class="env-icon">${n.icon || '💌'}</div>
+          <div style="font-size:1.7rem;">${n.icon || '💌'}</div>
           <h3>${n.title}</h3>
           <p>${n.preview}</p>
         </div>
@@ -1013,7 +1208,7 @@
       document.getElementById('modal-letter-title').textContent = note.title;
       document.getElementById('modal-letter-body').textContent = note.body;
       document.getElementById('letter-modal').classList.add('open');
-      burstHearts(10);
+      burstHearts(12);
     }
 
     function closeModal(id) {
@@ -1021,32 +1216,7 @@
     }
 
     /* ============================================================
-       FLOATING HEARTS
-       ============================================================ */
-    function spawnHeart() {
-      const layer = document.getElementById('hearts-layer');
-      const h = document.createElement('div');
-      h.className = 'floating-heart';
-      const symbols = ['♥', '❤', '❥', '♡'];
-      h.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-      h.style.left = Math.random() * 100 + 'vw';
-      h.style.fontSize = (14 + Math.random() * 20) + 'px';
-      const duration = 6 + Math.random() * 6;
-      h.style.animationDuration = duration + 's';
-      layer.appendChild(h);
-      setTimeout(() => h.remove(), duration * 1000);
-    }
-
-    setInterval(spawnHeart, 900);
-
-    function burstHearts(count = 16) {
-      for (let i = 0; i < count; i++) {
-        setTimeout(spawnHeart, i * 75);
-      }
-    }
-
-    /* ============================================================
-       CUSTOMIZER & STANDALONE GITHUB HTML EXPORTER
+       BULK 100-PHOTO COMPRESSOR & GITHUB STANDALONE EXPORTER
        ============================================================ */
     function openCustomizer() {
       document.getElementById('inp-title').value = CONFIG.title;
@@ -1057,30 +1227,59 @@
       document.getElementById('inp-note2-body').value = CONFIG.notes[1].body;
       document.getElementById('inp-note3-title').value = CONFIG.notes[2].title;
       document.getElementById('inp-note3-body').value = CONFIG.notes[2].body;
+      document.getElementById('upload-status').textContent = `Currently loaded: ${CONFIG.photos.length} images`;
       document.getElementById('customizer-modal').classList.add('open');
     }
 
-    function handlePhotoUpload(event) {
-      const files = Array.from(event.target.files || []);
-      if (!files.length) return;
-      const loaded = [];
-      let done = 0;
-      files.forEach((file, index) => {
+    // Compresses up to 100 photos cleanly to ~420px JPEG so a 100-photo HTML file stays lightweight (~3-5 MB)
+    function compressImageFile(file) {
+      return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (e) => {
-          loaded[index] = {
-            src: e.target.result,
-            caption: `Us ♥ (${index + 1} of ${files.length})`
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 440;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
           };
-          done++;
-          if (done === files.length) {
-            CONFIG.photos = loaded;
-            currentPhotoIdx = 0;
-            renderPhoto();
-          }
+          img.src = e.target.result;
         };
         reader.readAsDataURL(file);
       });
+    }
+
+    async function handleBulkPhotoUpload(event) {
+      const files = Array.from(event.target.files || []).slice(0, 100);
+      if (!files.length) return;
+      const statusEl = document.getElementById('upload-status');
+      statusEl.textContent = `Processing ${files.length} photos... please wait a moment ♥`;
+
+      const processed = [];
+      for (let i = 0; i < files.length; i++) {
+        const dataUrl = await compressImageFile(files[i]);
+        processed.push({
+          src: dataUrl,
+          caption: `Us ♥ #${i + 1}`
+        });
+        if ((i + 1) % 10 === 0 || i === files.length - 1) {
+          statusEl.textContent = `Loaded ${i + 1} of ${files.length} photos...`;
+        }
+      }
+
+      CONFIG.photos = processed;
+      pickTenRandomPhotos();
+      renderStaticUI();
+      statusEl.textContent = `Ready! ${processed.length} photos embedded (10 random photos revolve per song).`;
     }
 
     function applyEdits() {
@@ -1092,7 +1291,7 @@
       CONFIG.notes[1].body = document.getElementById('inp-note2-body').value;
       CONFIG.notes[2].title = document.getElementById('inp-note3-title').value;
       CONFIG.notes[2].body = document.getElementById('inp-note3-body').value;
-      renderAll();
+      renderStaticUI();
       closeModal('customizer-modal');
       burstHearts(18);
     }
@@ -1112,7 +1311,10 @@
       a.click();
     }
 
-    renderAll();
+    // Boot
+    renderStaticUI();
+    loadSongUI(0, false);
+    requestAnimationFrame(animateDynamicOrbit);
   </script>
 </body>
 </html>
