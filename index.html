@@ -15,9 +15,9 @@
       --rose-soft: #ff9ebb;
       --gold: #f5c97b;
       --cream: #fff5f8;
-      --muted: rgba(255, 240, 246, 0.68);
-      --glass: rgba(34, 12, 24, 0.72);
-      --border: rgba(255, 165, 195, 0.24);
+      --muted: rgba(255, 240, 246, 0.72);
+      --glass: rgba(34, 12, 24, 0.76);
+      --border: rgba(255, 165, 195, 0.25);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -51,7 +51,7 @@
 
     @keyframes floatUp {
       0% { transform: translateY(0) scale(0.65) rotate(-8deg); opacity: 0; }
-      15% { opacity: 0.8; }
+      15% { opacity: 0.85; }
       85% { opacity: 0.65; }
       100% { transform: translateY(-112vh) scale(1.3) rotate(24deg); opacity: 0; }
     }
@@ -92,18 +92,18 @@
     }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.08);
       border: 1px solid var(--border);
       color: var(--cream);
       padding: 9px 16px;
       border-radius: 999px;
       font-size: 0.84rem;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: all 0.22s ease;
     }
 
     .btn-ghost:hover {
-      background: rgba(255, 92, 138, 0.24);
+      background: rgba(255, 92, 138, 0.25);
       border-color: var(--rose);
       transform: translateY(-1px);
     }
@@ -144,7 +144,7 @@
       justify-content: center;
       overflow: hidden;
       border-radius: 28px;
-      background: radial-gradient(circle at 50% 50%, rgba(255, 92, 138, 0.14), rgba(17, 6, 12, 0.45) 72%);
+      background: radial-gradient(circle at 50% 50%, rgba(255, 92, 138, 0.16), rgba(17, 6, 12, 0.5) 72%);
       border: 1px solid var(--border);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
     }
@@ -154,7 +154,7 @@
       width: 96px;
       height: 96px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 92, 138, 0.35), rgba(38, 12, 25, 0.9));
+      background: radial-gradient(circle, rgba(255, 92, 138, 0.36), rgba(38, 12, 25, 0.92));
       border: 1px solid rgba(245, 201, 123, 0.45);
       display: flex;
       flex-direction: column;
@@ -199,10 +199,10 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 148px;
-      height: 186px;
-      margin-left: -74px;
-      margin-top: -93px;
+      width: 146px;
+      height: 184px;
+      margin-left: -73px;
+      margin-top: -92px;
       border-radius: 18px;
       padding: 6px 6px 24px;
       background: linear-gradient(160deg, rgba(255, 245, 248, 0.96), rgba(255, 214, 227, 0.92));
@@ -248,7 +248,7 @@
 
     @media (max-width: 640px) {
       .orbit-showcase { height: 320px; }
-      .orbit-card { width: 112px; height: 144px; margin-left: -56px; margin-top: -72px; }
+      .orbit-card { width: 110px; height: 142px; margin-left: -55px; margin-top: -71px; }
     }
 
     .stage {
@@ -281,14 +281,14 @@
     }
 
     .song-pill {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.07);
       border: 1px solid var(--border);
       color: var(--muted);
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.78rem;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: all 0.22s ease;
     }
 
     .song-pill:hover { border-color: var(--rose); color: #fff; }
@@ -301,7 +301,7 @@
       box-shadow: 0 6px 18px rgba(255, 92, 138, 0.4);
     }
 
-    .track-meta { text-align: center; margin-bottom: 14px; }
+    .track-meta { text-align: center; margin-bottom: 12px; }
 
     .track-title {
       font-family: 'Cormorant Garamond', serif;
@@ -398,6 +398,798 @@
       font-size: 1.48rem;
       color: var(--gold);
     }
+
+    .moment-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.38rem;
+      line-height: 1.55;
+      color: var(--cream);
+      background: rgba(255, 92, 138, 0.12);
+      border-left: 3px solid var(--rose);
+      padding: 14px 16px;
+      border-radius: 14px;
+    }
+
+    .notes-section { margin-top: 40px; }
+
+    .section-heading { text-align: center; margin-bottom: 22px; }
+
+    .section-heading h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--cream);
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .envelope-card {
+      background: linear-gradient(155deg, rgba(48, 18, 34, 0.85), rgba(24, 9, 17, 0.9));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--rose);
+      box-shadow: 0 16px 36px rgba(255, 92, 138, 0.22);
+    }
+
+    .envelope-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.38rem;
+      color: var(--gold);
+      margin: 8px 0 6px;
+    }
+
+    .envelope-card p { font-size: 0.88rem; color: var(--muted); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 3, 6, 0.84);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #1e0b15;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      max-width: 580px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .letter-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.32rem;
+      line-height: 1.7;
+      color: var(--cream);
+      white-space: pre-line;
+      margin-top: 14px;
+    }
+
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--rose-soft);
+      margin-bottom: 6px;
+    }
+    .field input, .field textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .field textarea { min-height: 82px; resize: vertical; }
+
+    #lightbox-img {
+      width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      border-radius: 16px;
+      margin-top: 10px;
+    }
+
+    #yt-frame-wrap {
+      position: fixed;
+      bottom: 8px;
+      right: 8px;
+      width: 160px;
+      height: 90px;
+      opacity: 0.015;
+      pointer-events: none;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="hearts-layer"></div>
+  <div id="yt-frame-wrap"></div>
+
+  <div class="container">
+    <div class="topbar">
+      <div class="pill-tag" id="photo-counter-pill">♥ 100 Memories • 10 Choruses</div>
+      <div class="top-actions">
+        <button class="btn-ghost" id="btn-shuffle">↻ Shuffle 10 Photos</button>
+        <button class="btn-ghost" id="btn-hearts">Shower Hearts ♥</button>
+        <button class="btn-ghost" id="btn-customizer">Upload 100 Photos & Export</button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <h1 id="display-title">Every Chorus & Every Frame Reminds Me of You</h1>
+      <p id="display-subtitle">
+        “Some songs weren’t ‘our songs’ before—until every chorus started sounding like you,
+        and every memory started revolving around your smile.”
+      </p>
+    </header>
+
+    <section class="orbit-showcase">
+      <div class="orbit-center-heart">
+        <span>♥</span>
+        <span id="orbit-song-num">1 / 10</span>
+      </div>
+      <div class="orbit-ring" id="orbit-ring"></div>
+      <div class="orbit-badge">10 random memories revolving per chorus • Tap any photo</div>
+    </section>
+
+    <main class="stage">
+      <section class="card">
+        <div class="song-pills" id="song-pills"></div>
+
+        <div class="track-meta">
+          <div class="track-title" id="track-title">Dilruba Dilnasheen</div>
+          <div class="track-artist" id="track-artist">Rito Riba • Chorus 1 of 10</div>
+        </div>
+
+        <div class="audio-mode-note" id="audio-mode-note">Tap Play Song to hear the chorus</div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="time-row">
+            <span id="time-current">0:00</span>
+            <span id="time-total">0:26</span>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <button class="btn-ghost" id="btn-prev">⏮ Prev Chorus</button>
+          <button class="btn-play" id="btn-play">▶ Play Song</button>
+          <button class="btn-ghost" id="btn-next">Next Chorus ⏭</button>
+        </div>
+      </section>
+
+      <section class="card lyrics-card">
+        <div class="lyrics-header">
+          <h2>Why This Chorus Reminds Me of You</h2>
+          <span style="font-size:0.78rem; color:var(--muted);">10 songs</span>
+        </div>
+        <div class="moment-note" id="moment-note"></div>
+      </section>
+    </main>
+
+    <section class="notes-section">
+      <div class="section-heading">
+        <h2>Little Notes Left For You</h2>
+      </div>
+      <div class="notes-grid" id="notes-grid"></div>
+    </section>
+  </div>
+
+  <!-- Letter Modal -->
+  <div class="modal-backdrop" id="letter-modal">
+    <div class="modal-box">
+      <button class="modal-close" id="close-letter">✕</button>
+      <div style="color:var(--rose); font-size:0.82rem; letter-spacing:1px; text-transform:uppercase;">For You</div>
+      <h2 id="modal-letter-title" style="font-family:'Cormorant Garamond',serif; font-size:1.9rem; color:var(--gold); margin-top:4px;"></h2>
+      <div class="letter-body" id="modal-letter-body"></div>
+    </div>
+  </div>
+
+  <!-- Photo Zoom Modal -->
+  <div class="modal-backdrop" id="photo-modal">
+    <div class="modal-box" style="text-align:center;">
+      <button class="modal-close" id="close-photo">✕</button>
+      <img id="lightbox-img" src="" alt="Memory" />
+      <p id="lightbox-caption" style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.3rem; color:var(--gold); margin-top:12px;"></p>
+    </div>
+  </div>
+
+  <!-- Customizer & 100-Photo Exporter Modal -->
+  <div class="modal-backdrop" id="customizer-modal">
+    <div class="modal-box">
+      <button class="modal-close" id="close-customizer">✕</button>
+      <h2 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; color:var(--gold); margin-bottom:6px;">
+        Upload Up to 100 Photos & Export
+      </h2>
+      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:16px;">
+        Select up to 100 photos (auto-compressed for fast loading). Every song randomly picks 10 photos to revolve in 3D.
+      </p>
+
+      <div class="field">
+        <label>Select Photos (up to 100 images at once)</label>
+        <input type="file" id="inp-photos" accept="image/*" multiple />
+        <div id="upload-status" style="font-size:0.8rem; color:var(--gold); margin-top:6px;"></div>
+      </div>
+
+      <div class="field">
+        <label>Main Heading</label>
+        <input type="text" id="inp-title" />
+      </div>
+
+      <div class="field">
+        <label>Subtitle / Story Note</label>
+        <textarea id="inp-subtitle"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Note 1 Title & Message</label>
+        <input type="text" id="inp-note1-title" style="margin-bottom:6px;" />
+        <textarea id="inp-note1-body"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Note 2 Title & Message</label>
+        <input type="text" id="inp-note2-title" style="margin-bottom:6px;" />
+        <textarea id="inp-note2-body"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Note 3 Title & Message</label>
+        <input type="text" id="inp-note3-title" style="margin-bottom:6px;" />
+        <textarea id="inp-note3-body"></textarea>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
+        <button class="btn-play" id="btn-save-edits">Save Changes</button>
+        <button class="btn-ghost" id="btn-export-html">Download index.html for GitHub</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function makePlaceholderSVG(num) {
+      const palettes = [
+        ["#ff758f", "#2b0d1b"],
+        ["#f5c97b", "#2a121d"],
+        ["#ff4d6d", "#1f0914"],
+        ["#c77dff", "#230c29"],
+        ["#ff8fa3", "#30101f"]
+      ];
+      const [c1, c2] = palettes[num % palettes.length];
+      return "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360">
+          <defs><radialGradient id="g" cx="50%" cy="38%" r="70%">
+            <stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/>
+          </radialGradient></defs>
+          <rect width="300" height="360" fill="url(#g)"/>
+          <text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" font-size="68" fill="#fff5f8">♥</text>
+          <text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="20" fill="#fff5f8">Memory #${num}</text>
+        </svg>`
+      );
+    }
+
+    const DEFAULT_100_PHOTOS = Array.from({ length: 100 }, (_, i) => ({
+      src: makePlaceholderSVG(i + 1),
+      caption: `Memory #${i + 1} ♥`
+    }));
+
+    let CONFIG = {
+      title: "Every Chorus & Every Frame Reminds Me of You",
+      subtitle: "“Some songs weren’t ‘our songs’ before—until every chorus started sounding like you, and every memory started revolving around your smile.”",
+      photos: DEFAULT_100_PHOTOS,
+      chapters: [
+        { videoId: "qbyKc4JBMdE", title: "Dilruba Dilnasheen", artist: "Rito Riba", startSec: 48, endSec: 74, note: "Even before we ever shared a song, this chorus made your smile pop into my head immediately." },
+        { videoId: "NVMa86cxU-k", title: "Zulfein", artist: "Mehul Mahesh & DJ Aynik", startSec: 9, endSec: 36, note: "A soft, dreamy hook that reminds me of how easily I get lost in your eyes and hair." },
+        { videoId: "1nWQs6IxTrY", title: "Tum Tak", artist: "A.R. Rahman, Javed Ali", startSec: 38, endSec: 66, note: "Captures that unmistakable pull where every plan and thought somehow leads back to you." },
+        { videoId: "MZyWIUbAdZo", title: "Tum Se", artist: "Sachin-Jigar, Raghav Chaitanya", startSec: 60, endSec: 88, note: "For the quiet brightness you bring into ordinary days without even trying." },
+        { videoId: "CnEqrgMlWLQ", title: "I Think They Call This Love", artist: "Matthew Ifield", startSec: 44, endSec: 72, note: "Smooth, warm, and honest—one of those hooks that feels effortless." },
+        { videoId: "atRzwlp0iDk", title: "Until I Found You", artist: "Stephen Sanchez ft. Em Beihold", startSec: 46, endSec: 74, note: "Classic romance energy that turns a simple moment into something timeless." },
+        { videoId: "ZWrhh8iMvhE", title: "Can't Take My Eyes Off You", artist: "Frankie Valli", startSec: 86, endSec: 116, note: "Pure joy and awe—impossible not to smile when this chorus hits." },
+        { videoId: "4adZ7AguVcw", title: "blue", artist: "yung kai", startSec: 47, endSec: 75, note: "Calm late-night atmosphere with ocean colors and gentle devotion." },
+        { videoId: "AQ-P5RR7r40", title: "Sairat Zaala Ji", artist: "Ajay-Atul, Chinmayi Sripada", startSec: 94, endSec: 124, note: "Big, sweeping emotion that feels like a rush of feeling all at once." },
+        { videoId: "9HNx1NIwdAc", title: "Kaakan", artist: "Shankar Mahadevan & Neha Rajpal", startSec: 74, endSec: 105, note: "Warmth, togetherness, and light—closing out the 10-chorus medley on a heartfelt note." }
+      ],
+      notes: [
+        {
+          icon: "💌",
+          title: "Why These 10 Choruses?",
+          preview: "Every single hook feels like a piece of our story…",
+          body: "Some of these songs weren't even 'our songs' yet—especially Dilruba Dilnasheen—but every time their chorus plays, it immediately makes me think of you."
+        },
+        {
+          icon: "🎞️",
+          title: "100 Memories, Always Revolving",
+          preview: "10 random photos per chorus…",
+          body: "Every time a new chorus starts, 10 random photos from our 100 memories revolve around the center."
+        },
+        {
+          icon: "🌹",
+          title: "Always in My Thoughts",
+          preview: "Open whenever you want to smile…",
+          body: "Whenever you miss me, hit play and watch our memories spin. ♥"
+        }
+      ]
+    };
+
+    let activeOrbitPhotos = [];
+    let orbitAngle = 0;
+    let isOrbitPausedByHover = false;
+    let isPlaying = false;
+    let currentChapterIdx = 0;
+
+    function pickTenRandomPhotos() {
+      const pool = [...CONFIG.photos];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      activeOrbitPhotos = pool.slice(0, Math.min(10, pool.length));
+      renderOrbitCards();
+    }
+
+    function renderOrbitCards() {
+      const ring = document.getElementById('orbit-ring');
+      ring.innerHTML = activeOrbitPhotos.map((p, i) => `
+        <div class="orbit-card" data-orbit-idx="${i}">
+          <img src="${p.src}" alt="Memory" />
+          <div class="polaroid-tag">${p.caption || 'Us ♥'}</div>
+        </div>
+      `).join('');
+
+      ring.querySelectorAll('.orbit-card').forEach((card) => {
+        card.addEventListener('mouseenter', () => { isOrbitPausedByHover = true; });
+        card.addEventListener('mouseleave', () => { isOrbitPausedByHover = false; });
+        card.addEventListener('click', () => {
+          const idx = Number(card.getAttribute('data-orbit-idx'));
+          openPhotoLightbox(idx);
+        });
+      });
+    }
+
+    let lastTick = Date.now();
+    function tickOrbit() {
+      const now = Date.now();
+      const dt = Math.min(0.06, Math.max(0.01, (now - lastTick) / 1000));
+      lastTick = now;
+
+      const count = activeOrbitPhotos.length;
+      if (count > 0 && !isOrbitPausedByHover) {
+        const speed = isPlaying ? 0.85 : 0.48;
+        const wave = Math.sin(now * 0.0015) * 0.16;
+        orbitAngle += (speed + wave) * dt;
+
+        const isMobile = window.innerWidth < 640;
+        const radiusX = isMobile ? 128 : 325;
+        const radiusZ = isMobile ? 100 : 195;
+
+        for (let i = 0; i < count; i++) {
+          const card = document.querySelector(`.orbit-card[data-orbit-idx="${i}"]`);
+          if (!card) continue;
+          const theta = orbitAngle + (i / count) * Math.PI * 2;
+          const x = Math.sin(theta) * radiusX;
+          const z = Math.cos(theta) * radiusZ;
+          const y = Math.sin(theta * 2 + now * 0.0018) * (isMobile ? 20 : 32);
+          const tiltZ = Math.cos(theta) * 9;
+          const scale = 0.68 + ((z + radiusZ) / (2 * radiusZ)) * 0.46;
+          const opacity = 0.45 + ((z + radiusZ) / (2 * radiusZ)) * 0.55;
+
+          card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) scale(${scale.toFixed(3)}) rotateZ(${tiltZ.toFixed(1)}deg)`;
+          card.style.zIndex = Math.round(z + 300);
+          card.style.opacity = opacity.toFixed(2);
+        }
+      }
+    }
+
+    function rafOrbitLoop() {
+      tickOrbit();
+      requestAnimationFrame(rafOrbitLoop);
+    }
+    requestAnimationFrame(rafOrbitLoop);
+    setInterval(tickOrbit, 35);
+
+    function openPhotoLightbox(idx) {
+      const item = activeOrbitPhotos[idx];
+      if (!item) return;
+      document.getElementById('lightbox-img').src = item.src;
+      document.getElementById('lightbox-caption').textContent = item.caption || 'Us ♥';
+      document.getElementById('photo-modal').classList.add('open');
+    }
+
+    let audioCtx = null;
+    let melodyTimer = null;
+    let chorusElapsed = 0;
+    let ytOriginReady = false;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    const CHORUS_SCALES = [
+      [523.25, 659.25, 783.99, 987.77],
+      [587.33, 739.99, 880.00, 1174.66],
+      [493.88, 622.25, 739.99, 987.77],
+      [440.00, 554.37, 659.25, 880.00],
+      [523.25, 659.25, 783.99, 1046.50]
+    ];
+    let noteStep = 0;
+
+    function playRomanticPluck() {
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+      try {
+        const scale = CHORUS_SCALES[currentChapterIdx % CHORUS_SCALES.length];
+        const freq = scale[noteStep % scale.length];
+        noteStep++;
+
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const sub = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'triangle';
+        sub.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        sub.frequency.setValueAtTime(freq * 0.5, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.08, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+
+        osc.connect(gain);
+        sub.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        sub.start(now);
+        osc.stop(now + 1.2);
+        sub.stop(now + 1.2);
+      } catch (_) {}
+    }
+
+    function mountYouTubeEmbed(chapter) {
+      const host = document.getElementById('yt-frame-wrap');
+      if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') {
+        ytOriginReady = false;
+        return;
+      }
+      ytOriginReady = true;
+      const origin = encodeURIComponent(window.location.origin);
+      host.innerHTML = `<iframe
+        id="yt-iframe"
+        width="160"
+        height="90"
+        src="https://www.youtube-nocookie.com/embed/${chapter.videoId}?start=${chapter.startSec}&autoplay=1&enablejsapi=1&playsinline=1&rel=0&origin=${origin}"
+        title="Chorus Audio"
+        allow="autoplay; encrypted-media"
+        referrerpolicy="strict-origin-when-cross-origin"
+        frameborder="0"></iframe>`;
+    }
+
+    function clearYouTubeEmbed() {
+      document.getElementById('yt-frame-wrap').innerHTML = '';
+    }
+
+    function startChorusPlayback(chapterIdx, resetTime = true) {
+      currentChapterIdx = (chapterIdx + CONFIG.chapters.length) % CONFIG.chapters.length;
+      const ch = CONFIG.chapters[currentChapterIdx];
+      if (resetTime) chorusElapsed = 0;
+
+      isPlaying = true;
+      document.getElementById('btn-play').textContent = '❚❚ Pause Song';
+      updateChapterText(ch);
+      pickTenRandomPhotos();
+      renderStaticUI();
+
+      playRomanticPluck();
+      if (melodyTimer) clearInterval(melodyTimer);
+      melodyTimer = setInterval(() => {
+        if (!isPlaying) return;
+        const dur = ch.endSec - ch.startSec;
+        chorusElapsed += 0.5;
+        if (Math.round(chorusElapsed * 2) % 2 === 0) {
+          playRomanticPluck();
+        }
+        if (chorusElapsed >= dur) {
+          startChorusPlayback(currentChapterIdx + 1, true);
+          return;
+        }
+        updateProgressUI(chorusElapsed, dur);
+      }, 500);
+
+      mountYouTubeEmbed(ch);
+      document.getElementById('audio-mode-note').textContent =
+        ytOriginReady ? `Playing chorus: ${ch.title}` : `Playing melody: ${ch.title}`;
+    }
+
+    function pauseChorusPlayback() {
+      isPlaying = false;
+      if (melodyTimer) {
+        clearInterval(melodyTimer);
+        melodyTimer = null;
+      }
+      clearYouTubeEmbed();
+      document.getElementById('btn-play').textContent = '▶ Play Song';
+      document.getElementById('audio-mode-note').textContent = 'Paused';
+    }
+
+    function togglePlay() {
+      burstHearts(12);
+      if (isPlaying) {
+        pauseChorusPlayback();
+      } else {
+        startChorusPlayback(currentChapterIdx, false);
+      }
+    }
+
+    function jumpChapter(delta) {
+      burstHearts(10);
+      startChorusPlayback(currentChapterIdx + delta, true);
+    }
+
+    function updateChapterText(ch) {
+      document.getElementById('track-title').textContent = ch.title;
+      document.getElementById('track-artist').textContent = `${ch.artist} • Chorus ${currentChapterIdx + 1} of ${CONFIG.chapters.length}`;
+      document.getElementById('orbit-song-num').textContent = `${currentChapterIdx + 1} / ${CONFIG.chapters.length}`;
+      document.getElementById('moment-note').textContent = ch.note;
+      updateProgressUI(chorusElapsed, ch.endSec - ch.startSec);
+    }
+
+    function updateProgressUI(elapsed, dur) {
+      const safeDur = Math.max(1, dur);
+      document.getElementById('time-current').textContent = formatTime(elapsed);
+      document.getElementById('time-total').textContent = formatTime(safeDur);
+      document.getElementById('progress-fill').style.width = `${Math.min(100, (elapsed / safeDur) * 100)}%`;
+    }
+
+    function formatTime(sec) {
+      sec = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function spawnHeart() {
+      const layer = document.getElementById('hearts-layer');
+      const h = document.createElement('div');
+      h.className = 'floating-heart';
+      const icons = ['♥', '❤', '❥', '♡'];
+      h.textContent = icons[Math.floor(Math.random() * icons.length)];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = (14 + Math.random() * 22) + 'px';
+      const dur = 6 + Math.random() * 6;
+      h.style.animationDuration = dur + 's';
+      layer.appendChild(h);
+      setTimeout(() => h.remove(), dur * 1000);
+    }
+
+    setInterval(spawnHeart, 850);
+
+    function burstHearts(count = 16) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(spawnHeart, i * 65);
+      }
+    }
+
+    function renderStaticUI() {
+      document.getElementById('display-title').textContent = CONFIG.title;
+      document.getElementById('display-subtitle').textContent = CONFIG.subtitle;
+      document.getElementById('photo-counter-pill').textContent =
+        `♥ ${CONFIG.photos.length} Memories • ${CONFIG.chapters.length} Choruses`;
+
+      const pillsWrap = document.getElementById('song-pills');
+      pillsWrap.innerHTML = CONFIG.chapters.map((c, i) =>
+        `<button class="song-pill ${i === currentChapterIdx ? 'active' : ''}" data-song-idx="${i}">${i + 1}. ${c.title}</button>`
+      ).join('');
+
+      pillsWrap.querySelectorAll('.song-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-song-idx'));
+          burstHearts(8);
+          startChorusPlayback(idx, true);
+        });
+      });
+
+      const notesGrid = document.getElementById('notes-grid');
+      notesGrid.innerHTML = CONFIG.notes.map((n, i) => `
+        <div class="envelope-card" data-note-idx="${i}">
+          <div style="font-size:1.7rem;">${n.icon || '💌'}</div>
+          <h3>${n.title}</h3>
+          <p>${n.preview}</p>
+        </div>
+      `).join('');
+
+      notesGrid.querySelectorAll('.envelope-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          openLetter(Number(card.getAttribute('data-note-idx')));
+        });
+      });
+    }
+
+    function openLetter(idx) {
+      const note = CONFIG.notes[idx];
+      if (!note) return;
+      document.getElementById('modal-letter-title').textContent = note.title;
+      document.getElementById('modal-letter-body').textContent = note.body;
+      document.getElementById('letter-modal').classList.add('open');
+      burstHearts(12);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function openCustomizer() {
+      document.getElementById('inp-title').value = CONFIG.title;
+      document.getElementById('inp-subtitle').value = CONFIG.subtitle;
+      document.getElementById('inp-note1-title').value = CONFIG.notes[0].title;
+      document.getElementById('inp-note1-body').value = CONFIG.notes[0].body;
+      document.getElementById('inp-note2-title').value = CONFIG.notes[1].title;
+      document.getElementById('inp-note2-body').value = CONFIG.notes[1].body;
+      document.getElementById('inp-note3-title').value = CONFIG.notes[2].title;
+      document.getElementById('inp-note3-body').value = CONFIG.notes[2].body;
+      document.getElementById('upload-status').textContent = `Currently loaded: ${CONFIG.photos.length} images`;
+      document.getElementById('customizer-modal').classList.add('open');
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 440;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleBulkPhotoUpload(event) {
+      const files = Array.from(event.target.files || []).slice(0, 100);
+      if (!files.length) return;
+      const statusEl = document.getElementById('upload-status');
+      statusEl.textContent = `Processing ${files.length} photos...`;
+      const processed = [];
+      for (let i = 0; i < files.length; i++) {
+        processed.push({
+          src: await compressImageFile(files[i]),
+          caption: `Us ♥ #${i + 1}`
+        });
+      }
+      CONFIG.photos = processed;
+      pickTenRandomPhotos();
+      renderStaticUI();
+      statusEl.textContent = `Loaded ${processed.length} photos!`;
+    }
+
+    function applyEdits() {
+      CONFIG.title = document.getElementById('inp-title').value;
+      CONFIG.subtitle = document.getElementById('inp-subtitle').value;
+      CONFIG.notes[0].title = document.getElementById('inp-note1-title').value;
+      CONFIG.notes[0].body = document.getElementById('inp-note1-body').value;
+      CONFIG.notes[1].title = document.getElementById('inp-note2-title').value;
+      CONFIG.notes[1].body = document.getElementById('inp-note2-body').value;
+      CONFIG.notes[2].title = document.getElementById('inp-note3-title').value;
+      CONFIG.notes[2].body = document.getElementById('inp-note3-body').value;
+      renderStaticUI();
+      closeModal('customizer-modal');
+      burstHearts(18);
+    }
+
+    function exportStandaloneHTML() {
+      applyEdits();
+      const fullDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const serialized = JSON.stringify(CONFIG);
+      const updatedDoc = fullDoc.replace(
+        /let CONFIG = \{[\s\S]*?\n    \};/,
+        `let CONFIG = ${serialized};`
+      );
+      const blob = new Blob([updatedDoc], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index.html';
+      a.click();
+    }
+
+    document.getElementById('btn-play').addEventListener('click', togglePlay);
+    document.getElementById('btn-prev').addEventListener('click', () => jumpChapter(-1));
+    document.getElementById('btn-next').addEventListener('click', () => jumpChapter(1));
+    document.getElementById('btn-shuffle').addEventListener('click', () => { pickTenRandomPhotos(); burstHearts(12); });
+    document.getElementById('btn-hearts').addEventListener('click', () => burstHearts(24));
+    document.getElementById('btn-customizer').addEventListener('click', openCustomizer);
+
+    document.getElementById('progress-bar').addEventListener('click', (e) => {
+      const ch = CONFIG.chapters[currentChapterIdx];
+      const dur = ch.endSec - ch.startSec;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      chorusElapsed = ratio * dur;
+      updateProgressUI(chorusElapsed, dur);
+    });
+
+    document.getElementById('close-letter').addEventListener('click', () => closeModal('letter-modal'));
+    document.getElementById('close-photo').addEventListener('click', () => closeModal('photo-modal'));
+    document.getElementById('close-customizer').addEventListener('click', () => closeModal('customizer-modal'));
+
+    document.getElementById('letter-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'letter-modal') closeModal('letter-modal');
+    });
+    document.getElementById('photo-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'photo-modal') closeModal('photo-modal');
+    });
+    document.getElementById('customizer-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'customizer-modal') closeModal('customizer-modal');
+    });
+
+    document.getElementById('inp-photos').addEventListener('change', handleBulkPhotoUpload);
+    document.getElementById('btn-save-edits').addEventListener('click', applyEdits);
+    document.getElementById('btn-export-html').addEventListener('click', exportStandaloneHTML);
+
+    renderStaticUI();
+    pickTenRandomPhotos();
+    updateChapterText(CONFIG.chapters[0]);
+    tickOrbit();
+  </script>
+</body>
+</html>
 
     .moment-note {
       font-family: 'Cormorant Garamond', serif;
